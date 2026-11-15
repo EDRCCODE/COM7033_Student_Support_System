@@ -175,3 +175,35 @@ The system will:
 - Keep confidential information separate where appropriate.
 - Use secure backup and data-retention procedures.
 - Use fictional student records during development and testing.
+
+## 7. Non-Functional Requirements
+
+Non-functional requirements explain how well the Student Support Case Management System should work.
+
+### 7.1 Usability
+- The website should be easy for students and staff to use.
+- Forms and dashboards should have clear instructions.
+- The system should display helpful success and error messages.
+
+### 7.2 Reliability
+- Support requests must be saved correctly.
+- The system should handle errors without losing information.
+- Important case updates must be recorded accurately.
+
+### 7.3 Performance
+- The website should respond promptly during normal use.
+- Response times will be measured during testing.
+
+### 7.4 Maintainability
+- Python code should be organised into separate modules.
+- The project should include clear documentation.
+- The application should be easy to test and update.
+
+### 7.5 Security
+- The system must protect confidential student information.
+- Users must only access information they are authorised to see.
+- Sensitive technical details must not appear in error messages.
+
+### 7.6 Backup and Recovery
+- The system should support secure database backups.
+- A backup and recovery procedure will be documented and tested.
