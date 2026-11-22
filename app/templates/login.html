@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Student Support System</h1>
+        <p>Sign in to your student account</p>
+    </header>
+
+    <main>
+        <h2>Student Login</h2>
+
+        {% for message in get_flashed_messages() %}
+            <p role="status">{{ message }}</p>
+        {% endfor %}
+
+        <form method="POST">
+            {{ form.hidden_tag() }}
+
+            <p>
+                {{ form.email.label }}<br>
+                {{ form.email(autocomplete="username") }}
+            </p>
+            {% for error in form.email.errors %}
+                <p role="alert">{{ error }}</p>
+            {% endfor %}
+
+            <p>
+                {{ form.password.label }}<br>
+                {{ form.password(autocomplete="current-password") }}
+            </p>
+            {% for error in form.password.errors %}
+                <p role="alert">{{ error }}</p>
+            {% endfor %}
+
+            <p>{{ form.submit() }}</p>
+        </form>
+
+        <p>
+            Don't have an account?
+            <a href="{{ url_for('register') }}">Register here</a>
+        </p>
+
+        <p>
+            <a href="{{ url_for('home') }}">Back to Homepage</a>
+        </p>
+    </main>
+</body>
+</html>

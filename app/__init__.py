@@ -5,6 +5,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from flask import Flask, render_template, flash, redirect, url_for
 from sqlalchemy.exc import IntegrityError
+from flask_login import LoginManager, login_user, login_required, logout_user
 
 from .models import db, User
 
@@ -23,6 +24,18 @@ def create_app():
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
     db.init_app(app)
+
+    login_manager = LoginManager()
+    login_manager.login_view = "login"
+    login_manager.init_app(app)
+
+    @login_manager.user_loader
+    def load_user(user_id):
+        try:
+            return db.session.get(User, int(user_id))
+        except (TypeError, ValueError):
+            return None
+
 
    
     @app.route("/")
@@ -70,5 +83,59 @@ def create_app():
         return render_template("register.html", form=form)
 
 
-    return app
+   
 
+    @app.route("/login", methods=["GET", "POST"])
+    def login():
+        from .forms import LoginForm
+
+        form = LoginForm()
+
+        if form.validate_on_submit():
+            email = form.email.data.strip().lower()
+
+            user = db.session.query(User).filter_by(
+                email=email
+            ).first()
+
+            if (
+                user is not None
+                and user.is_active
+                and user.role == "student"
+                and user.check_password(form.password.data)
+            ):
+                login_user(user)
+                return redirect(url_for("student_dashboard"))
+
+            flash("Invalid email or password.")
+
+        return render_template("login.html", form=form)
+
+    @app.route("/dashboard")
+    @login_required
+    def student_dashboard():
+        from .forms import LogoutForm
+
+        logout_form = LogoutForm()
+
+        return render_template(
+            "dashboard.html",
+            logout_form=logout_form
+        )
+
+
+
+    @app.route("/logout", methods=["POST"])
+    @login_required
+    def logout():
+        from .forms import LogoutForm
+
+        form = LogoutForm()
+
+        if not form.validate_on_submit():
+            return "Invalid logout request.", 400
+
+        logout_user()
+        flash("You have been logged out.")
+        return redirect(url_for("login"))
+    return app

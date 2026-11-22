@@ -62,3 +62,24 @@
 ## 6. Development Reflection
 
 The initial development established a functioning registration workflow and database connection. Further implementation and testing are necessary before the system can be considered complete or adequately secured for the assessment scenario.
+
+## Authentication and Logout Testing — 22 November 2026
+
+- Implemented student login using Flask-Login.
+- Verified that an incorrect password is rejected.
+- Added a protected student dashboard.
+- Implemented logout using a POST form with CSRF validation.
+- Confirmed successful logout redirects to the login page.
+- Confirmed the dashboard is inaccessible after logout.
+
+### Evidence
+- 05_login_success.png
+- 06_invalid_password.png
+- 07_unauthorised_access.png
+- 08_logout_success.png
+- 09_dashboard_blocked_after_logout.png
+
+### Remaining Work
+- Enforce student-only role permissions.
+- Implement automated authentication and security tests.
+- Develop student support-case management functionality.
