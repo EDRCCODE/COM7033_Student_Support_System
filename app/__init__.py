@@ -205,13 +205,13 @@ def create_app():
     def staff_dashboard():
         from flask import abort
         from flask_login import current_user
-        from .forms import LogoutForm
+        from .forms import LogoutForm, CaseStatusForm
 
         if current_user.role != "staff":
             abort(403)
 
         logout_form = LogoutForm()
-
+        status_form = CaseStatusForm()
         from .models import SupportCase
 
         cases = (
@@ -222,11 +222,44 @@ def create_app():
         )
 
 
+
         return render_template(
             "staff_dashboard.html",
             logout_form=logout_form,
+            status_form=status_form,
             cases=cases
         )
 
+
+
+
+
+
+    @app.route("/staff/cases/<int:case_id>/status", methods=["POST"])
+    @login_required
+    def update_case_status(case_id):
+        from flask import abort, flash, redirect, url_for
+        from flask_login import current_user
+        from .forms import CaseStatusForm
+        from .models import SupportCase, db
+
+        if current_user.role != "staff":
+            abort(403)
+
+        case = SupportCase.query.filter_by(
+            id=case_id,
+            assigned_staff_id=current_user.id
+        ).first_or_404()
+
+        form = CaseStatusForm()
+
+        if not form.validate_on_submit():
+            abort(400)
+
+        case.status = form.status.data
+        db.session.commit()
+
+        flash("Case status updated successfully.")
+        return redirect(url_for("staff_dashboard"))
 
     return app
