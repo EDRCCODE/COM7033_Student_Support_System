@@ -136,3 +136,32 @@ The initial development established a functioning registration workflow and data
 - Implement secure case updates and management.
 - Develop automated functional and security tests.
 - Complete the README, security evaluation and final documentation.
+
+## Staff Authentication and Access Control — 28 November 2026
+
+### Development Completed
+- Created a protected Staff Dashboard.
+- Extended login authentication to support student and staff roles.
+- Preserved password hashing and password verification.
+- Created a test staff account directly in the local database.
+- Kept public registration restricted to student accounts.
+- Added a POST-based logout form with CSRF protection to the Staff Dashboard.
+
+### Manual Testing
+- Confirmed successful staff login and dashboard access.
+- Verified students receive 403 Forbidden when accessing the Staff Dashboard.
+- Verified staff receive 403 Forbidden when accessing the Student Dashboard.
+- Tested staff logout.
+- Confirmed the Staff Dashboard requires login again after logout.
+
+### Assessment Evidence
+- docs/evidence/14_student_blocked_from_staff_dashboard.png
+- docs/evidence/15_staff_login_success.png
+- docs/evidence/16_staff_blocked_from_student_dashboard.png
+- docs/evidence/17_staff_dashboard_blocked_after_logout.png
+
+### Remaining Work
+- Implement staff support-case viewing and management.
+- Implement authorised case status updates.
+- Develop automated functional and security tests.
+- Complete security evaluation and final documentation.

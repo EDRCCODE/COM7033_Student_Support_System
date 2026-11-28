@@ -101,10 +101,14 @@ def create_app():
             if (
                 user is not None
                 and user.is_active
-                and user.role == "student"
+                and user.role in ("student", "staff")
                 and user.check_password(form.password.data)
             ):
                 login_user(user)
+
+                if user.role == "staff":
+                    return redirect(url_for("staff_dashboard"))
+
                 return redirect(url_for("student_dashboard"))
 
             flash("Invalid email or password.")
@@ -194,5 +198,23 @@ def create_app():
         )
 
         return render_template("my_cases.html", cases=cases)
+
+
+    @app.route("/staff/dashboard", methods=["GET"])
+    @login_required
+    def staff_dashboard():
+        from flask import abort
+        from flask_login import current_user
+        from .forms import LogoutForm
+
+        if current_user.role != "staff":
+            abort(403)
+
+        logout_form = LogoutForm()
+
+        return render_template(
+            "staff_dashboard.html",
+            logout_form=logout_form
+        )
 
     return app
