@@ -1,7 +1,9 @@
 
+
 from flask_wtf import FlaskForm
-from wtforms import PasswordField, StringField, SubmitField
+from wtforms import StringField, PasswordField, SubmitField, TextAreaField, SelectField
 from wtforms.validators import DataRequired, Email, EqualTo, Length
+
 
 
 class RegistrationForm(FlaskForm):
@@ -57,3 +59,35 @@ class LoginForm(FlaskForm):
 class LogoutForm(FlaskForm):
     submit = SubmitField("Log Out")
 
+
+
+class SupportCaseForm(FlaskForm):
+    title = StringField(
+        "Subject",
+        validators=[
+            DataRequired(),
+            Length(min=5, max=150)
+        ]
+    )
+
+    category = SelectField(
+        "Support Category",
+        choices=[
+            ("academic", "Academic Support"),
+            ("financial", "Financial Support"),
+            ("wellbeing", "Wellbeing Support"),
+            ("disability", "Disability Support"),
+            ("accommodation", "Accommodation Support")
+        ],
+        validators=[DataRequired()]
+    )
+
+    description = TextAreaField(
+        "Describe Your Request",
+        validators=[
+            DataRequired(),
+            Length(min=10, max=2000)
+        ]
+    )
+
+    submit = SubmitField("Submit Support Request")

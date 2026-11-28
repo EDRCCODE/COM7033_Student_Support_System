@@ -19,6 +19,10 @@
     </header>
 
     <main>
+        {% for message in get_flashed_messages() %}
+            <p role="status">{{ message }}</p>
+        {% endfor %}
+
         <h2>Welcome to Your Dashboard</h2>
 
         <p>
@@ -26,10 +30,17 @@
             Your dashboard is under development.
         </p>
 
+        <p>
+            <a href="{{ url_for('new_case') }}">
+                Submit a Support Request
+            </a>
+        </p>
+
         <form method="POST" action="{{ url_for('logout') }}">
             {{ logout_form.hidden_tag() }}
             <button type="submit">Log Out</button>
         </form>
+
     </main>
 </body>
 </html>

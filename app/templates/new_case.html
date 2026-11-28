@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Submit Support Request</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Student Support System</h1>
+        <p>Submit a Support Request</p>
+    </header>
+
+    <main>
+        <h2>New Support Request</h2>
+        <p>Complete the form below to request support.</p>
+
+        <form method="POST">
+            {{ form.hidden_tag() }}
+
+            <p>
+                {{ form.title.label }}
+                {{ form.title() }}
+                {% for error in form.title.errors %}
+                    <span role="alert">{{ error }}</span>
+                {% endfor %}
+            </p>
+
+            <p>
+                {{ form.category.label }}
+                {{ form.category() }}
+                {% for error in form.category.errors %}
+                    <span role="alert">{{ error }}</span>
+                {% endfor %}
+            </p>
+
+            <p>
+                {{ form.description.label }}
+                {{ form.description() }}
+                {% for error in form.description.errors %}
+                    <span role="alert">{{ error }}</span>
+                {% endfor %}
+            </p>
+
+            <p>{{ form.submit() }}</p>
+        </form>
+
+        <p>
+            <a href="{{ url_for('student_dashboard') }}">
+                Back to Dashboard
+            </a>
+        </p>
+    </main>
+</body>
+</html>

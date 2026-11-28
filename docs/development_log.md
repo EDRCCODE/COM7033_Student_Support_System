@@ -83,3 +83,36 @@ The initial development established a functioning registration workflow and data
 - Enforce student-only role permissions.
 - Implement automated authentication and security tests.
 - Develop student support-case management functionality.
+
+
+## Support Case Development and Testing — 28 November 2026
+
+### Development Completed
+- Created the SupportCase database model using Flask-SQLAlchemy.
+- Created the support_cases table in SQLite.
+- Developed the SupportCaseForm with input validation.
+- Created the New Support Request webpage.
+- Implemented student-only access checks for case submission.
+- Added CSRF protection to the submission form.
+- Added the Submit a Support Request link to the dashboard.
+- Implemented confirmation messages after successful submission.
+
+### Testing Completed
+- Verified that the support_cases table exists.
+- Successfully submitted fictional support requests.
+- Confirmed four support cases were saved in SQLite.
+- Verified that the records belong to test student ID 1.
+- Confirmed that saved cases have the status "open".
+- Confirmed that the success message appears on the dashboard.
+
+### Assessment Evidence
+- 10_support_cases_database_verification.png
+- 11_support_case_submission_success.png
+
+### Remaining Work
+- Allow students to view only their own support cases.
+- Test student-only role restrictions using non-student accounts.
+- Implement authorised staff and administrator functions.
+- Implement secure case updates and management.
+- Develop automated functional and security tests.
+- Complete the README, security evaluation and final documentation.

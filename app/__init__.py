@@ -3,9 +3,9 @@ import os
 from pathlib import Path
 
 from dotenv import load_dotenv
-from flask import Flask, render_template, flash, redirect, url_for
+from flask import Flask, render_template, flash, redirect, url_for,abort
 from sqlalchemy.exc import IntegrityError
-from flask_login import LoginManager, login_user, login_required, logout_user
+from flask_login import LoginManager, login_user, login_required, logout_user, current_user
 
 from .models import db, User
 
@@ -114,6 +114,9 @@ def create_app():
     @app.route("/dashboard")
     @login_required
     def student_dashboard():
+        if current_user.role != "student":
+            abort(403)
+
         from .forms import LogoutForm
 
         logout_form = LogoutForm()
@@ -138,4 +141,40 @@ def create_app():
         logout_user()
         flash("You have been logged out.")
         return redirect(url_for("login"))
+
+
+
+    @app.route("/cases/new", methods=["GET", "POST"])
+    @login_required
+    def new_case():
+        from .forms import SupportCaseForm
+        from .models import SupportCase
+        from sqlalchemy.exc import SQLAlchemyError
+
+        if current_user.role != "student":
+            abort(403)
+
+        form = SupportCaseForm()
+
+        if form.validate_on_submit():
+            support_case = SupportCase(
+                student_id=current_user.id,
+                title=form.title.data.strip(),
+                category=form.category.data,
+                description=form.description.data.strip()
+            )
+
+            db.session.add(support_case)
+
+            try:
+                db.session.commit()
+            except SQLAlchemyError:
+                db.session.rollback()
+                flash("Unable to save your request. Please try again.")
+            else:
+                flash("Support request submitted successfully.")
+                return redirect(url_for("student_dashboard"))
+
+        return render_template("new_case.html", form=form)
+
     return app
