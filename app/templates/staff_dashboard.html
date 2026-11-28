@@ -29,7 +29,21 @@
                         <p><strong>Subject:</strong> {{ case.title }}</p>
                         <p><strong>Category:</strong> {{ case.category }}</p>
                         <p><strong>Description:</strong> {{ case.description }}</p>
-                        <p><strong>Status:</strong> {{ case.status }}</p>
+
+                    <p><strong>Status:</strong> {{ case.status }}</p>
+
+                    <form method="POST"
+                          action="{{ url_for('update_case_status', case_id=case.id) }}">
+                        {{ status_form.hidden_tag() }}
+
+                        <p>
+                            {{ status_form.status.label }}
+                            {{ status_form.status(id="status-" ~ case.id) }}
+                        </p>
+
+                        <button type="submit">Update Status</button>
+                    </form>
+
                     </li>
                 {% endfor %}
             </ul>

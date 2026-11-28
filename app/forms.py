@@ -91,3 +91,18 @@ class SupportCaseForm(FlaskForm):
     )
 
     submit = SubmitField("Submit Support Request")
+
+
+
+class CaseStatusForm(FlaskForm):
+    status = SelectField(
+        "Update Case Status",
+        choices=[
+            ("open", "Open"),
+            ("in_progress", "In Progress"),
+            ("resolved", "Resolved")
+        ],
+        validators=[DataRequired()]
+    )
+
+    submit = SubmitField("Update Status")

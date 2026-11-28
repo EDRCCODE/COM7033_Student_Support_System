@@ -187,3 +187,31 @@ The initial development established a functioning registration workflow and data
 - Implement secure staff case status updates.
 - Add automated access-control and functional tests.
 - Complete final documentation and security evaluation.
+## Staff Case Status Updates and Security Testing — 28 November 2026
+
+### Development Completed
+- Added CaseStatusForm with Open, In Progress and Resolved options.
+- Implemented a protected POST route for case status updates.
+- Restricted updates to staff assigned to the relevant case.
+- Added status-update controls to the Staff Dashboard.
+
+### Manual and Security Testing
+- Successfully updated Case 1 from open to in_progress.
+- Verified that the updated status was saved in SQLite.
+- Confirmed unauthenticated requests redirect to login (302).
+- Confirmed student status-update attempts are denied (403).
+- Confirmed staff cannot update an unassigned case (404).
+- Confirmed unauthorised attempts did not change case statuses.
+- Confirmed requests without a CSRF token are rejected (400).
+
+### Assessment Evidence
+- docs/evidence/19_staff_case_status_update_success.png
+- docs/evidence/20_case_status_database_verification.png
+- docs/evidence/21_student_status_update_denied.png
+- docs/evidence/22_staff_unassigned_case_update_denied.png
+- docs/evidence/23_csrf_missing_token_rejected.png
+
+### Remaining Work
+- Implement an authorised case-assignment process.
+- Develop repeatable automated functional and security tests.
+- Complete security evaluation, README and final documentation.
