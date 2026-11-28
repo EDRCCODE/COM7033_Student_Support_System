@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>My Support Requests</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Student Support System</h1>
+        <p>My Support Requests</p>
+    </header>
+
+    <main>
+        <h2>My Submitted Support Requests</h2>
+
+        {% if cases %}
+            {% for case in cases %}
+                <article>
+                    <h3>{{ case.title }}</h3>
+                    <p>Case ID: {{ case.id }}</p>
+                    <p>Category: {{ case.category }}</p>
+                    <p>Status: {{ case.status }}</p>
+                    <p>Description: {{ case.description }}</p>
+                    <hr>
+                </article>
+            {% endfor %}
+        {% else %}
+            <p>You have not submitted any support requests.</p>
+        {% endif %}
+
+        <p>
+            <a href="{{ url_for('new_case') }}">
+                Submit Another Support Request
+            </a>
+        </p>
+
+        <p>
+            <a href="{{ url_for('student_dashboard') }}">
+                Back to Dashboard
+            </a>
+        </p>
+    </main>
+</body>
+</html>

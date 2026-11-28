@@ -37,12 +37,12 @@ def create_app():
             return None
 
 
-   
+
     @app.route("/")
     def home():
         return render_template("home.html")
 
-   
+
     @app.route("/register", methods=["GET", "POST"])
     def register():
         from .forms import RegistrationForm
@@ -83,7 +83,7 @@ def create_app():
         return render_template("register.html", form=form)
 
 
-   
+
 
     @app.route("/login", methods=["GET", "POST"])
     def login():
@@ -176,5 +176,23 @@ def create_app():
                 return redirect(url_for("student_dashboard"))
 
         return render_template("new_case.html", form=form)
+
+
+    @app.route("/cases", methods=["GET"])
+    @login_required
+    def my_cases():
+        from .models import SupportCase
+
+        if current_user.role != "student":
+            abort(403)
+
+        cases = (
+            db.session.query(SupportCase)
+            .filter_by(student_id=current_user.id)
+            .order_by(SupportCase.created_at.desc())
+            .all()
+        )
+
+        return render_template("my_cases.html", cases=cases)
 
     return app

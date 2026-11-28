@@ -1,7 +1,7 @@
 # COM7033 — Software Artefact Development Log
 
-**Project:** Student Support Case Management System  
-**Module:** COM7033 — Secure Software Development  
+**Project:** Student Support Case Management System
+**Module:** COM7033 — Secure Software Development
 **Technology:** Python, Flask, SQLite, SQLAlchemy, HTML and CSS
 
 ## 1. Project Planning and Design
@@ -109,8 +109,28 @@ The initial development established a functioning registration workflow and data
 - 10_support_cases_database_verification.png
 - 11_support_case_submission_success.png
 
+## Student Case Viewing and Access Control — 28 November 2026
+
+### Development Completed
+- Implemented the protected /cases route.
+- Created the My Support Requests webpage.
+- Added a dashboard link to view submitted cases.
+- Filtered database records using the logged-in student's ID.
+- Added a student-role access check.
+
+### Manual Testing
+- Confirmed Student 1 could view four saved support cases.
+- Registered and logged in using a second fictional student account.
+- Confirmed Student 2 could not see Student 1's cases.
+
+### Assessment Evidence
+
+- docs/evidence/12a_my_support_requests_top.png
+- docs/evidence/12b_my_support_requests_bottom.png
+- docs/evidence/13_student_case_isolation.png
+
 ### Remaining Work
-- Allow students to view only their own support cases.
+- Develop automated tests for student-specific case access and isolation.
 - Test student-only role restrictions using non-student accounts.
 - Implement authorised staff and administrator functions.
 - Implement secure case updates and management.
