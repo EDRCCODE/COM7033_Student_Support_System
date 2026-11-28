@@ -165,3 +165,25 @@ The initial development established a functioning registration workflow and data
 - Implement authorised case status updates.
 - Develop automated functional and security tests.
 - Complete security evaluation and final documentation.
+
+## Staff Assigned Case Viewing — 28 November 2026
+
+### Development Completed
+- Assigned test support Case 1 to Staff User 3 in the local database.
+- Updated the protected Staff Dashboard to retrieve cases assigned to the logged-in staff member.
+- Displayed assigned case ID, subject, category, description and status.
+- Preserved the staff logout function.
+
+### Manual Testing
+- Logged in using the authorised test staff account.
+- Confirmed Case 1 appeared on the Staff Dashboard.
+- Confirmed unassigned Cases 2, 3 and 4 were not displayed.
+
+### Assessment Evidence
+- docs/evidence/18_staff_assigned_case_view.png
+
+### Remaining Work
+- Implement an authorised case-assignment process.
+- Implement secure staff case status updates.
+- Add automated access-control and functional tests.
+- Complete final documentation and security evaluation.

@@ -18,7 +18,25 @@
     <main>
         <h2>Welcome to the Staff Dashboard</h2>
         <p>This area is restricted to authorised support staff.</p>
-        <p>Staff case management is under development.</p>
+
+        <h3>My Assigned Support Cases</h3>
+
+        {% if cases %}
+            <ul>
+                {% for case in cases %}
+                    <li>
+                        <strong>Case ID:</strong> {{ case.id }}
+                        <p><strong>Subject:</strong> {{ case.title }}</p>
+                        <p><strong>Category:</strong> {{ case.category }}</p>
+                        <p><strong>Description:</strong> {{ case.description }}</p>
+                        <p><strong>Status:</strong> {{ case.status }}</p>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No support cases are currently assigned to you.</p>
+        {% endif %}
+
 
         <form method="POST" action="{{ url_for('logout') }}">
             {{ logout_form.hidden_tag() }}

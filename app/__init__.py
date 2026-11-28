@@ -212,9 +212,21 @@ def create_app():
 
         logout_form = LogoutForm()
 
+        from .models import SupportCase
+
+        cases = (
+            SupportCase.query
+            .filter_by(assigned_staff_id=current_user.id)
+            .order_by(SupportCase.created_at.desc())
+            .all()
+        )
+
+
         return render_template(
             "staff_dashboard.html",
-            logout_form=logout_form
+            logout_form=logout_form,
+            cases=cases
         )
+
 
     return app
