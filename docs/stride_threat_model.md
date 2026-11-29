@@ -149,3 +149,8 @@ Only permitted users should be able to view or change confidential notes.
 The system will not trust information simply because it comes from a logged-in user's browser.
 
 Authentication, authorisation and input validation will be applied on the server to protect student information.
+
+
+## Implemented-control review — 29 November 2026
+
+The earlier tables describe planned controls. See security_evaluation.md for tested implementation and remaining risks. Rate limiting, production HTTPS and at-rest encryption remain unimplemented. See assessment_status.md for requirement traceability and evidence/33_automated_test_results.txt for actual test output.
