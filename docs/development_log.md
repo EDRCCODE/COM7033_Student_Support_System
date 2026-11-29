@@ -304,3 +304,22 @@ Added README, pinned direct dependencies, requirement traceability, security eva
 ### Checkpoint status
 
 Tested: 46 passing automated tests on temporary databases. Saved: code, tests, real output and technical documentation. Commit/bundle status is recorded in docs/handover.md after repository checks. No push or merge authorised or performed. Remaining: original-database setup after backup, manual demonstration/screenshots, official rubric check and student-authored final submission review. Full production security is not claimed.
+
+## Local setup and manual verification — 29 November 2026
+
+- Imported and switched to assessment/completion.
+- Ran automated tests locally: 46 passed, 0 failed,
+  51 WTForms deprecation warnings in 11.33 seconds.
+- Created a database backup; integrity check returned OK.
+- Ran init-db and created a fictional administrator account.
+- Verified administrator login and dashboard display.
+- Saved a confidential note for Case 2 as assigned Staff User 3.
+- Confirmed the note was absent from the student's case page.
+- Confirmed direct student access to the notes page was forbidden.
+- Verified the note_added audit entry without confidential note text.
+- Disabled fictional User 2 and observed login rejection.
+- Reactivated User 2 and successfully logged in again.
+- Saved screenshots 34–42 in docs/evidence.
+
+These checks do not constitute a complete security assessment.
+No push or merge was performed during these steps.
