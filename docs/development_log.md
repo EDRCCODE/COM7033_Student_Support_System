@@ -277,3 +277,30 @@ The initial development established a functioning registration workflow and data
 - Implement confidential internal staff notes under FR09.
 - Implement administrator functions under FR10.
 - Complete security evaluation and final documentation.
+
+
+## Completion branch — 29 November 2026
+
+Baseline: 9d1c5d9 (commit 16). Inspected all existing source/templates and project specification. Existing checkout was clean. Original Git metadata is read-only in this environment, so an isolated local clone at /tmp/com7033-completion uses branch assessment/completion. Original code/database left untouched; no live migration performed.
+
+### Batch 1: functionality and security
+
+- Added confidential notes restricted to assigned staff, with author/time and validation.
+- Added administrator role routing, account permissions/disable controls and latest-100 audit view.
+- Added audit events atomically alongside case/permission changes; generic database error rollback.
+- Added global CSRF, security headers and request limit. Disabled users lose existing access on next request.
+- Added Other category, case date display and working home navigation.
+- Added non-destructive administrator archive for closed cases unchanged for 365 days, using a new marker table.
+- Added explicit additive init-db and hidden-password create-admin commands. Neither was run on the original database.
+
+### Batch 2: repeatable tests
+
+Initial test command imported original checkout and failed collection (no tests run). Corrected working directory. First executed run: 27 passed, 1 failed (missing-CSRF notes request returned a validation page instead of HTTP 400). Added global CSRF protection; next run 33 passed. Expanded final run: **46 passed, 0 failed, 51 WTForms deprecation warnings, 11.70 seconds**. Includes two concurrent assignment requests, rollback on simulated database failure and fictional SQLite backup/restore integrity checks. Real output saved as docs/evidence/33_automated_test_results.txt.
+
+### Batch 3: documentation and evidence
+
+Added README, pinned direct dependencies, requirement traceability, security evaluation, backup/retention procedure, demo instructions and an AI-use draft requiring personal review. Updated database/threat-model status to distinguish original design from current code. Browser screenshot attempt timed out; listening-socket restriction prevented a local server smoke test. New screenshot evidence is still outstanding; existing screenshots are inherited. No invented evidence.
+
+### Checkpoint status
+
+Tested: 46 passing automated tests on temporary databases. Saved: code, tests, real output and technical documentation. Commit/bundle status is recorded in docs/handover.md after repository checks. No push or merge authorised or performed. Remaining: original-database setup after backup, manual demonstration/screenshots, official rubric check and student-authored final submission review. Full production security is not claimed.

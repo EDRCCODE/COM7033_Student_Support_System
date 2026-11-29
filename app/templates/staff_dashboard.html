@@ -16,7 +16,7 @@
 
 
     <main>
-        <h2>Welcome to the Staff Dashboard</h2>
+        <h2>Welcome to the Staff Dashboard</h2>{% for message in get_flashed_messages() %}<p role="status">{{ message }}</p>{% endfor %}
         <p>This area is restricted to authorised support staff.</p>
 
         <h3>My Assigned Support Cases</h3>
@@ -26,6 +26,7 @@
                 {% for case in cases %}
                     <li>
                         <strong>Case ID:</strong> {{ case.id }}
+<p><a href="{{ url_for('staff_notes', case_id=case.id) }}">Confidential staff notes</a></p>
                         <p><strong>Subject:</strong> {{ case.title }}</p>
                         <p><strong>Category:</strong> {{ case.category }}</p>
                         <p><strong>Description:</strong> {{ case.description }}</p>
@@ -66,7 +67,8 @@
     <ul>
         {% for case in unassigned_cases %}
             <li>
-                <p><strong>Case ID:</strong> {{ case.id }}</p>
+                <p><strong>Case ID:</strong> {{ case.id }}
+<p><a href="{{ url_for('staff_notes', case_id=case.id) }}">Confidential staff notes</a></p></p>
                 <p><strong>Category:</strong> {{ case.category }}</p>
                 <p><strong>Status:</strong> {{ case.status }}</p>
                 <p>Awaiting staff assignment</p>

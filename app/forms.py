@@ -77,7 +77,8 @@ class SupportCaseForm(FlaskForm):
             ("financial", "Financial Support"),
             ("wellbeing", "Wellbeing Support"),
             ("disability", "Disability Support"),
-            ("accommodation", "Accommodation Support")
+            ("accommodation", "Accommodation Support"),
+            ("other", "Other")
         ],
         validators=[DataRequired()]
     )
@@ -113,3 +114,14 @@ class CaseStatusForm(FlaskForm):
 
 class CaseAssignmentForm(FlaskForm):
     submit = SubmitField("Assign to Me")
+
+
+class StaffNoteForm(FlaskForm):
+    note = TextAreaField("Confidential staff note", validators=[DataRequired(), Length(max=2000)])
+    submit = SubmitField("Save confidential note")
+
+
+class UserAccessForm(FlaskForm):
+    role = SelectField("Role", choices=[("student", "Student"), ("staff", "Staff"), ("admin", "Administrator")], validators=[DataRequired()])
+    active = SelectField("Account status", choices=[("yes", "Active"), ("no", "Disabled")], validators=[DataRequired()])
+    submit = SubmitField("Update account")

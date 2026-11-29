@@ -111,3 +111,31 @@ class SupportCase(db.Model):
         foreign_keys=[assigned_staff_id],
         backref="assigned_cases"
     )
+
+
+class StaffNote(db.Model):
+    __tablename__ = "staff_notes"
+    id = db.Column(db.Integer, primary_key=True)
+    case_id = db.Column(db.Integer, db.ForeignKey("support_cases.id"), nullable=False)
+    staff_user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
+    note = db.Column(db.Text, nullable=False)
+    created_at = db.Column(db.DateTime, nullable=False, default=lambda: datetime.now(timezone.utc))
+    case = db.relationship("SupportCase", backref="notes")
+
+
+class AuditLog(db.Model):
+    __tablename__ = "audit_logs"
+    id = db.Column(db.Integer, primary_key=True)
+    actor_user_id = db.Column(db.Integer, db.ForeignKey("users.id"))
+    case_id = db.Column(db.Integer, db.ForeignKey("support_cases.id"))
+    target_user_id = db.Column(db.Integer, db.ForeignKey("users.id"))
+    action = db.Column(db.String(150), nullable=False)
+    created_at = db.Column(db.DateTime, nullable=False, default=lambda: datetime.now(timezone.utc))
+
+
+class CaseArchive(db.Model):
+    """Separate archive marker avoids altering existing support_cases columns."""
+    __tablename__ = "case_archives"
+    case_id = db.Column(db.Integer, db.ForeignKey("support_cases.id"), primary_key=True)
+    archived_by = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
+    archived_at = db.Column(db.DateTime, nullable=False, default=lambda: datetime.now(timezone.utc))

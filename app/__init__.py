@@ -7,22 +7,28 @@ from flask import Flask, render_template, flash, redirect, url_for,abort
 from sqlalchemy.exc import IntegrityError
 from flask_login import LoginManager, login_user, login_required, logout_user, current_user
 
-from .models import db, User
+from .models import db, User, CaseArchive
 
 
-def create_app():
+def create_app(test_config=None):
     load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
     app = Flask(__name__)
 
     secret_key = os.getenv("SECRET_KEY")
-    if not secret_key:
+    if not secret_key and test_config is None:
         raise RuntimeError("SECRET_KEY is missing from .env")
 
     app.config["SECRET_KEY"] = secret_key
     app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///student_support.db"
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
+    app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax", MAX_CONTENT_LENGTH=65536)
+    if test_config is not None:
+        app.config.update(test_config)
+
+    from flask_wtf.csrf import CSRFProtect
+    CSRFProtect(app)
     db.init_app(app)
 
     login_manager = LoginManager()
@@ -32,7 +38,8 @@ def create_app():
     @login_manager.user_loader
     def load_user(user_id):
         try:
-            return db.session.get(User, int(user_id))
+            user = db.session.get(User, int(user_id))
+            return user if user and user.is_active else None
         except (TypeError, ValueError):
             return None
 
@@ -101,10 +108,13 @@ def create_app():
             if (
                 user is not None
                 and user.is_active
-                and user.role in ("student", "staff")
+                and user.role in ("student", "staff", "admin")
                 and user.check_password(form.password.data)
             ):
                 login_user(user)
+
+                if user.role == "admin":
+                    return redirect(url_for("admin_dashboard"))
 
                 if user.role == "staff":
                     return redirect(url_for("staff_dashboard"))
@@ -169,6 +179,9 @@ def create_app():
             )
 
             db.session.add(support_case)
+            db.session.flush()
+            from .models import AuditLog
+            db.session.add(AuditLog(actor_user_id=current_user.id, case_id=support_case.id, action="case_created"))
 
             try:
                 db.session.commit()
@@ -217,6 +230,7 @@ def create_app():
         cases = (
             SupportCase.query
             .filter_by(assigned_staff_id=current_user.id)
+            .filter(~SupportCase.id.in_(db.select(CaseArchive.case_id)))
             .order_by(SupportCase.created_at.desc())
             .all()
         )
@@ -268,6 +282,11 @@ def create_app():
         if not form.validate_on_submit():
             abort(400)
 
+        from .models import AuditLog
+        db.session.add(AuditLog(actor_user_id=current_user.id, case_id=case.id,
+                                action=f"status:{case.status}->{form.status.data}"))
+        if db.session.get(CaseArchive, case.id):
+            abort(409)
         case.status = form.status.data
         db.session.commit()
 
@@ -305,10 +324,15 @@ def create_app():
             db.session.rollback()
             abort(404)
 
+        from .models import AuditLog
+        db.session.add(AuditLog(actor_user_id=current_user.id, case_id=case_id, action="case_assigned"))
         db.session.commit()
 
         flash("Support case assigned successfully.")
         return redirect(url_for("staff_dashboard"))
 
+
+    from .management import register_management
+    register_management(app)
 
     return app

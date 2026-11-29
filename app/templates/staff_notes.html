@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Confidential staff notes</title></head><body><main>
+<h1>Confidential staff notes — Case {{ case.id }}</h1>
+<p>Visible only to the staff member assigned to this case.</p>
+{% for message in get_flashed_messages() %}<p role="status">{{ message }}</p>{% endfor %}
+{% for note in case.notes|sort(attribute='created_at') %}<article><p>{{ note.note }}</p><small>Staff {{ note.staff_user_id }} · {{ note.created_at }}</small></article>{% endfor %}
+<form method="post">{{ form.hidden_tag() }}{{ form.note.label }}{{ form.note() }}{% for error in form.note.errors %}<p role="alert">{{ error }}</p>{% endfor %}{{ form.submit() }}</form>
+<a href="{{ url_for('staff_dashboard') }}">Back to staff dashboard</a></main></body></html>

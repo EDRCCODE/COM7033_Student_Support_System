@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Administrator</title></head><body><main><h1>Administrator dashboard</h1>
+{% for message in get_flashed_messages() %}<p role="status">{{ message }}</p>{% endfor %}
+<p>Manage accounts without access to confidential case descriptions or staff notes. Your own account cannot be changed here. Accounts with cases cannot change role; disable them instead.</p>
+{% for user in users %}<section><h2>User {{ user.id }}: {{ user.email }}</h2><p>{{ user.role }} · {{ 'Active' if user.is_active else 'Disabled' }}</p>
+{% if user.id != current_user.id %}<form method="post" action="{{ url_for('update_user', user_id=user.id) }}">{{ form.hidden_tag() }}
+<label for="role-{{ user.id }}">Role</label><select name="role" id="role-{{ user.id }}">{% for value, label in form.role.choices %}<option value="{{ value }}" {% if user.role == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+<label for="active-{{ user.id }}">Account status</label><select name="active" id="active-{{ user.id }}"><option value="yes" {% if user.is_active %}selected{% endif %}>Active</option><option value="no" {% if not user.is_active %}selected{% endif %}>Disabled</option></select>{{ form.submit() }}</form>{% endif %}</section>{% endfor %}
+<h2>Archive eligible cases</h2><p>Prototype retention policy: archive closed cases unchanged for at least 365 days. No records are deleted.</p>
+{% for case in eligible_cases %}<form method="post" action="{{ url_for('archive_case', case_id=case.id) }}">{{ archive_form.hidden_tag() }}<button type="submit">Archive case {{ case.id }}</button></form>{% else %}<p>No eligible cases.</p>{% endfor %}
+<h2>Latest 100 audit records</h2><ul>{% for log in logs %}<li>{{ log.created_at }} · Actor {{ log.actor_user_id }} · Case {{ log.case_id }} · Target user {{ log.target_user_id }} · {{ log.action }}</li>{% endfor %}</ul>
+<form method="post" action="{{ url_for('logout') }}">{{ logout_form.hidden_tag() }}{{ logout_form.submit() }}</form></main></body></html>
