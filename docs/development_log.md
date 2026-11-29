@@ -323,3 +323,22 @@ Tested: 46 passing automated tests on temporary databases. Saved: code, tests, r
 
 These checks do not constitute a complete security assessment.
 No push or merge was performed during these steps.
+
+
+## Official-brief alignment batch — 29 November 2026
+
+Read the supplied official brief/scenario. Identified explicit merit CRUD deletion requirement, remaining interface inconsistency and SSDLC documentation gaps. Added a confirmation-based physical delete operation limited to an assigned staff member's own note within 15 minutes; closed/archived cases protected. No live record was deleted during implementation. No schema migration was required. Added negative/rollback tests against temporary fictional databases. Reused existing CSS on admin/notes/confirmation pages and relabelled the shared login page as Account Login. Added planning, architecture, test-plan and truthful AI-disclosure documents. Latest executed results are saved in evidence/43_note_deletion_regression_tests.txt. No GitHub push or merge performed. Manual verification of this new deletion page/styling and dated AI-conversation evidence remain pending.
+
+## Deletion workflow manual verification — 29 November 2026
+
+- Verified the styled administrator dashboard.
+- Observed a Conflict response during an initial deletion attempt;
+  the precise cause was not independently confirmed.
+- Created a new disposable fictional note on Case 2.
+- Opened the deletion confirmation page and confirmed with DELETE.
+- Verified the disposable note disappeared and the earlier note remained.
+- Verified the audit entry note_deleted:2, Actor 3, Case 2.
+- Saved screenshots 44–47 in docs/evidence.
+- Automated regression output is saved in evidence file 43:
+  55 passed, 0 failed, 58 deprecation warnings in 13.44 seconds.
+- No GitHub push or merge performed.

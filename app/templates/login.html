@@ -4,18 +4,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Login</title>
+    <title>Account Login</title>
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
     <header>
         <h1>Student Support System</h1>
-        <p>Sign in to your student account</p>
+        <p>Sign in to your account</p>
     </header>
 
     <main>
-        <h2>Student Login</h2>
+        <h2>Account Login</h2>
 
         {% for message in get_flashed_messages() %}
             <p role="status">{{ message }}</p>

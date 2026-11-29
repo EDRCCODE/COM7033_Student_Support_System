@@ -125,3 +125,9 @@ class UserAccessForm(FlaskForm):
     role = SelectField("Role", choices=[("student", "Student"), ("staff", "Staff"), ("admin", "Administrator")], validators=[DataRequired()])
     active = SelectField("Account status", choices=[("yes", "Active"), ("no", "Disabled")], validators=[DataRequired()])
     submit = SubmitField("Update account")
+
+
+class DeleteNoteForm(FlaskForm):
+    """Explicit confirmation for a recent note entered in error."""
+    confirmation = StringField("Type DELETE to confirm", validators=[DataRequired()])
+    submit = SubmitField("Permanently delete this note")

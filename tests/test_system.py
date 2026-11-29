@@ -258,3 +258,70 @@ def test_transaction_rollback_on_failure(client,app,monkeypatch):
         assert response.status_code==503 and b'private database diagnostic' not in response.data
     with app.app_context():
         assert StaffNote.query.count()==0 and AuditLog.query.count()==0
+
+@pytest.fixture
+def recent_note(app):
+    with app.app_context():
+        note=StaffNote(case_id=1,staff_user_id=3,note='Fictional correction test only')
+        db.session.add(note); db.session.commit()
+        return note.id
+
+
+def test_note_deletion_confirmation_and_audit(client,app,recent_note):
+    login(client,3)
+    path=f'/staff/cases/1/notes/{recent_note}/delete'
+    csrf=token(client,path)
+    # GET and a mistaken confirmation must never delete anything.
+    assert client.post(path,data={'csrf_token':csrf,'confirmation':'no'}).status_code==200
+    with app.app_context(): assert db.session.get(StaffNote,recent_note) is not None
+    assert client.post(path,data={'csrf_token':csrf,'confirmation':'DELETE'}).status_code==302
+    with app.app_context():
+        assert db.session.get(StaffNote,recent_note) is None
+        assert SupportCase.query.count()==2
+        log=AuditLog.query.filter_by(action=f'note_deleted:{recent_note}').one()
+        assert log.actor_user_id==3 and log.case_id==1
+        assert 'Fictional' not in log.action
+    assert client.get(path).status_code==404
+
+
+@pytest.mark.parametrize('uid,expected',[(1,403),(4,404),(5,403)])
+def test_note_deletion_access(client,app,recent_note,uid,expected):
+    login(client,uid)
+    path=f'/staff/cases/1/notes/{recent_note}/delete'
+    assert client.get(path).status_code==expected
+    csrf=token(client, '/admin/dashboard' if uid==5 else '/dashboard' if uid==1 else '/staff/dashboard')
+    assert client.post(path,data={'csrf_token':csrf,'confirmation':'DELETE'}).status_code==expected
+    with app.app_context(): assert db.session.get(StaffNote,recent_note) is not None
+
+
+@pytest.mark.parametrize('protection',['old','closed','archived','different_author'])
+def test_note_deletion_retention(client,app,recent_note,protection):
+    from datetime import datetime,timedelta
+    from app.models import CaseArchive
+    with app.app_context():
+        if protection=='old': db.session.get(StaffNote,recent_note).created_at=datetime.now()-timedelta(minutes=16)
+        if protection=='closed': db.session.get(SupportCase,1).status='closed'
+        if protection=='archived': db.session.add(CaseArchive(case_id=1,archived_by=5))
+        if protection=='different_author': db.session.get(StaffNote,recent_note).staff_user_id=4
+        db.session.commit()
+    login(client,3)
+    path=f'/staff/cases/1/notes/{recent_note}/delete'
+    csrf=token(client,'/staff/dashboard')
+    assert client.post(path,data={'csrf_token':csrf,'confirmation':'DELETE'}).status_code==(404 if protection=='different_author' else 409)
+    with app.app_context(): assert db.session.get(StaffNote,recent_note) is not None
+
+
+def test_note_delete_csrf_and_rollback(client,app,recent_note,monkeypatch):
+    from sqlalchemy.exc import SQLAlchemyError
+    path=f'/staff/cases/1/notes/{recent_note}/delete'
+    assert client.get(path).status_code==302
+    login(client,3)
+    assert client.post(path,data={'confirmation':'DELETE'}).status_code==400
+    csrf=token(client,path)
+    def fail(): raise SQLAlchemyError('private diagnostic')
+    with monkeypatch.context() as patch:
+        patch.setattr(db.session,'commit',fail)
+        assert client.post(path,data={'csrf_token':csrf,'confirmation':'DELETE'}).status_code==503
+    with app.app_context():
+        assert db.session.get(StaffNote,recent_note) is not None
+        assert AuditLog.query.filter_by(action=f'note_deleted:{recent_note}').count()==0

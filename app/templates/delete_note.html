@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confirm note deletion</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body><header><h1>Student Support System</h1><p>Correct a recent staff note</p></header><main>
+<h2>Confirm permanent deletion — Case {{ case.id }}</h2>
+<p>This removes the note below permanently from the application. There is no undo button. The case and an audit record of deletion remain. Cancel if you are unsure.</p>
+<blockquote>{{ note.note }}</blockquote>
+<form method="post">{{ form.hidden_tag() }}<p>{{ form.confirmation.label }} {{ form.confirmation(autocomplete='off') }}</p>
+{% for error in form.confirmation.errors %}<p role="alert">{{ error }}</p>{% endfor %}{{ form.submit() }}</form>
+<p><a href="{{ url_for('staff_notes', case_id=case.id) }}">Cancel and keep the note</a></p>
+</main></body></html>

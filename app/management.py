@@ -5,7 +5,7 @@ from datetime import datetime, timezone, timedelta
 from sqlalchemy.exc import SQLAlchemyError
 from flask_login import current_user, login_required
 from .models import db, User, SupportCase, StaffNote, AuditLog, CaseArchive
-from .forms import LogoutForm, StaffNoteForm, UserAccessForm
+from .forms import LogoutForm, StaffNoteForm, UserAccessForm, DeleteNoteForm
 
 
 def register_management(app):
@@ -39,6 +39,33 @@ def register_management(app):
             flash("Confidential note saved.")
             return redirect(url_for("staff_notes", case_id=case.id))
         return render_template("staff_notes.html", case=case, form=form)
+
+    @app.route("/staff/cases/<int:case_id>/notes/<int:note_id>/delete", methods=["GET", "POST"])
+    @login_required
+    def delete_staff_note(case_id, note_id):
+        """Allow a short correction window; retain case records and audit history."""
+        if current_user.role != "staff":
+            abort(403)
+        case = SupportCase.query.filter_by(id=case_id, assigned_staff_id=current_user.id).first_or_404()
+        note = StaffNote.query.filter_by(id=note_id, case_id=case.id,
+                                       staff_user_id=current_user.id).first_or_404()
+        cutoff = datetime.now(timezone.utc).replace(tzinfo=None) - timedelta(minutes=15)
+        if (case.status == "closed" or db.session.get(CaseArchive, case.id)
+                or note.created_at.replace(tzinfo=None) < cutoff):
+            abort(409)
+        form = DeleteNoteForm()
+        if form.validate_on_submit():
+            if form.confirmation.data != "DELETE":
+                form.confirmation.errors.append("Type DELETE exactly to confirm.")
+            else:
+                # Physical deletion and its audit event commit or roll back together.
+                db.session.add(AuditLog(actor_user_id=current_user.id, case_id=case.id,
+                                        action=f"note_deleted:{note.id}"))
+                db.session.delete(note)
+                db.session.commit()
+                flash("Recent note deleted. The case and audit history were retained.")
+                return redirect(url_for("staff_notes", case_id=case.id))
+        return render_template("delete_note.html", case=case, note=note, form=form)
 
     @app.route("/admin/dashboard")
     @login_required

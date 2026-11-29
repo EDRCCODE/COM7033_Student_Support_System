@@ -1,4 +1,6 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Administrator</title></head><body><main><h1>Administrator dashboard</h1>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Administrator</title><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head><body><header><h1>Student Support System</h1><p>Administrator dashboard</p></header><main><h1>Administrator dashboard</h1>
 {% for message in get_flashed_messages() %}<p role="status">{{ message }}</p>{% endfor %}
 <p>Manage accounts without access to confidential case descriptions or staff notes. Your own account cannot be changed here. Accounts with cases cannot change role; disable them instead.</p>
 {% for user in users %}<section><h2>User {{ user.id }}: {{ user.email }}</h2><p>{{ user.role }} · {{ 'Active' if user.is_active else 'Disabled' }}</p>

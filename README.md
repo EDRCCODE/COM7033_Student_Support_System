@@ -53,3 +53,8 @@ Each test creates a database in pytest's temporary directory. Tests use fictiona
 ## Submission and limitations
 
 Read `docs/assessment_status.md`, `docs/security_evaluation.md` and `docs/demo_guide.md`. This is an assessed local prototype, not a deployment for real student information. No production HTTPS, database encryption, login rate limiting, email recovery or tamper-proof audit storage is provided. No official module brief was found in the repository: final submission format, word count, marking criteria and declaration requirements must be checked against the lecturer's brief. Deadline supplied by the student: **7 December 2026**. Nothing has been pushed or merged.
+
+
+## Official brief alignment update
+
+The official brief/scenario have now been reviewed: see docs/assessment_status.md, project_plan.md, architecture.md, test_plan.md and ai_use_statement.md. The student imported the branch, backed up and initialised the database, and saved manual evidence in commit ead529f; earlier import/setup instructions remain as historical handover guidance. Latest tests: docs/evidence/43_note_deletion_regression_tests.txt. Assigned staff may correct their own note entered in error within 15 minutes using an explicit DELETE confirmation; this physically deletes the note and retains an audit event. Closed/archived cases are protected. Do not delete existing evidence notes merely to demonstrate the feature; use a separate fictional note and retain before/after evidence. Restart the development server to load changed Python code.

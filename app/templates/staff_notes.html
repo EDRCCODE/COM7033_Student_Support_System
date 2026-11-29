@@ -1,7 +1,13 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Confidential staff notes</title></head><body><main>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Confidential staff notes</title><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head><body><header><h1>Student Support System</h1><p>Confidential staff notes</p></header><main>
 <h1>Confidential staff notes — Case {{ case.id }}</h1>
 <p>Visible only to the staff member assigned to this case.</p>
+<p>You may permanently delete your own note entered in error within 15 minutes. Older notes and notes on closed or archived cases are protected. The server checks eligibility.</p>
 {% for message in get_flashed_messages() %}<p role="status">{{ message }}</p>{% endfor %}
-{% for note in case.notes|sort(attribute='created_at') %}<article><p>{{ note.note }}</p><small>Staff {{ note.staff_user_id }} · {{ note.created_at }}</small></article>{% endfor %}
+{% for note in case.notes|sort(attribute='created_at') %}<article><p>{{ note.note }}</p><small>Staff {{ note.staff_user_id }} · {{ note.created_at }}</small>
+{% if note.staff_user_id == current_user.id and case.status != 'closed' %}
+<p><a href="{{ url_for('delete_staff_note', case_id=case.id, note_id=note.id) }}">Correct a recent note entered in error</a></p>
+{% endif %}</article>{% endfor %}
 <form method="post">{{ form.hidden_tag() }}{{ form.note.label }}{{ form.note() }}{% for error in form.note.errors %}<p role="alert">{{ error }}</p>{% endfor %}{{ form.submit() }}</form>
 <a href="{{ url_for('staff_dashboard') }}">Back to staff dashboard</a></main></body></html>
