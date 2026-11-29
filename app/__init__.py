@@ -205,13 +205,13 @@ def create_app():
     def staff_dashboard():
         from flask import abort
         from flask_login import current_user
-        from .forms import LogoutForm, CaseStatusForm
-
+        from .forms import LogoutForm, CaseStatusForm, CaseAssignmentForm
         if current_user.role != "staff":
             abort(403)
 
         logout_form = LogoutForm()
         status_form = CaseStatusForm()
+        assignment_form = CaseAssignmentForm()
         from .models import SupportCase
 
         cases = (
@@ -221,14 +221,26 @@ def create_app():
             .all()
         )
 
+        unassigned_cases = (
+            SupportCase.query
+            .filter_by(assigned_staff_id=None)
+            .order_by(SupportCase.created_at.desc())
+            .all()
+        )
+
+
 
 
         return render_template(
             "staff_dashboard.html",
             logout_form=logout_form,
             status_form=status_form,
-            cases=cases
+            assignment_form=assignment_form,
+            cases=cases,
+            unassigned_cases=unassigned_cases
         )
+
+
 
 
 
@@ -261,5 +273,42 @@ def create_app():
 
         flash("Case status updated successfully.")
         return redirect(url_for("staff_dashboard"))
+
+
+    @app.route("/staff/cases/<int:case_id>/assign", methods=["POST"])
+    @login_required
+    def assign_case(case_id):
+        from flask import abort, flash, redirect, url_for
+        from flask_login import current_user
+        from sqlalchemy import update
+        from .forms import CaseAssignmentForm
+        from .models import db, SupportCase
+
+        if current_user.role != "staff":
+            abort(403)
+
+        form = CaseAssignmentForm()
+
+        if not form.validate_on_submit():
+            abort(400)
+
+        result = db.session.execute(
+            update(SupportCase)
+            .where(
+                SupportCase.id == case_id,
+                SupportCase.assigned_staff_id.is_(None)
+            )
+            .values(assigned_staff_id=current_user.id)
+        )
+
+        if result.rowcount != 1:
+            db.session.rollback()
+            abort(404)
+
+        db.session.commit()
+
+        flash("Support case assigned successfully.")
+        return redirect(url_for("staff_dashboard"))
+
 
     return app

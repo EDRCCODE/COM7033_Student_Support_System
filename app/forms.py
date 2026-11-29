@@ -108,3 +108,8 @@ class CaseStatusForm(FlaskForm):
     )
 
     submit = SubmitField("Update Status")
+
+
+
+class CaseAssignmentForm(FlaskForm):
+    submit = SubmitField("Assign to Me")

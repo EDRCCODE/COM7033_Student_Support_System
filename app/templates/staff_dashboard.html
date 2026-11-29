@@ -60,6 +60,30 @@
             <p>No support cases are currently assigned to you.</p>
         {% endif %}
 
+<h3>Unassigned Support Requests</h3>
+
+{% if unassigned_cases %}
+    <ul>
+        {% for case in unassigned_cases %}
+            <li>
+                <p><strong>Case ID:</strong> {{ case.id }}</p>
+                <p><strong>Category:</strong> {{ case.category }}</p>
+                <p><strong>Status:</strong> {{ case.status }}</p>
+                <p>Awaiting staff assignment</p>
+
+<form method="POST"
+      action="{{ url_for('assign_case', case_id=case.id) }}">
+    {{ assignment_form.hidden_tag() }}
+    <button type="submit">Assign to Me</button>
+</form>
+
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No unassigned support requests.</p>
+{% endif %}
+
 
         <form method="POST" action="{{ url_for('logout') }}">
             {{ logout_form.hidden_tag() }}

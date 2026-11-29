@@ -240,3 +240,40 @@ The initial development established a functioning registration workflow and data
 - Implement authorised staff case assignment under FR08.
 - Implement confidential internal staff notes under FR09.
 - Develop automated tests and complete final security documentation.
+
+## Staff Case Assignment — 29 November 2026
+
+### Development Completed
+- Added CaseAssignmentForm with CSRF protection.
+- Created a protected POST route for staff case assignment.
+- Added an Unassigned Support Requests section to the Staff Dashboard.
+- Added Assign to Me buttons for unassigned cases.
+- Used a conditional database update to prevent claiming an already-assigned case.
+
+### Functional Testing
+- Successfully assigned Case 2 to Staff User 3.
+- Verified the assignment in the SQLite database.
+- Confirmed Cases 3 and 4 remained unassigned.
+
+### Security Testing
+- Unauthenticated assignment request redirected to login (302).
+- Student assignment attempt rejected (403).
+- Missing CSRF token rejected (400).
+- Attempt to claim an already-assigned case rejected (404).
+- Confirmed rejected attempts did not change the tested assignments.
+
+### Assessment Evidence
+- docs/evidence/26_unassigned_support_requests.png
+- docs/evidence/27_staff_case_assignment_success.png
+- docs/evidence/28_staff_case_assignment_database_verification.png
+- docs/evidence/29_unauthenticated_case_assignment_denied.png
+- docs/evidence/30_student_case_assignment_denied.png
+- docs/evidence/31_case_assignment_csrf_protection.png
+- docs/evidence/32_already_assigned_case_rejected.png
+
+### Remaining Work
+- Add automated functional and security tests.
+- Test concurrent assignment attempts.
+- Implement confidential internal staff notes under FR09.
+- Implement administrator functions under FR10.
+- Complete security evaluation and final documentation.
