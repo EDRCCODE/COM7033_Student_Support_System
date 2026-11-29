@@ -215,3 +215,28 @@ The initial development established a functioning registration workflow and data
 - Implement an authorised case-assignment process.
 - Develop repeatable automated functional and security tests.
 - Complete security evaluation, README and final documentation.
+
+## Case Status Alignment with FR08 — 29 November 2026
+
+### Development Completed
+- Updated the default support case status from "open" to "new".
+- Updated the status form to include New, In Progress, Awaiting Student and Closed.
+- Created a SQLite database backup before changing existing records.
+- Migrated existing "open" statuses to "new".
+- Preserved Case 1 with its existing "in_progress" status.
+- Updated the Staff Dashboard dropdown to display each case's current status.
+
+### Verification
+- Confirmed all four existing support cases were preserved.
+- Confirmed the updated status form imports successfully.
+- Confirmed Case 1 displays "in_progress" on the Staff Dashboard.
+- Confirmed the dropdown automatically selects "In Progress".
+
+### Assessment Evidence
+- docs/evidence/24_case_status_migration_success.png
+- docs/evidence/25_staff_status_dropdown_verified.png
+
+### Remaining Work
+- Implement authorised staff case assignment under FR08.
+- Implement confidential internal staff notes under FR09.
+- Develop automated tests and complete final security documentation.

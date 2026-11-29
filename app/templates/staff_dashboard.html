@@ -38,7 +38,16 @@
 
                         <p>
                             {{ status_form.status.label }}
-                            {{ status_form.status(id="status-" ~ case.id) }}
+
+<select name="status" id="status-{{ case.id }}">
+    {% for value, label in status_form.status.choices %}
+        <option value="{{ value }}"
+            {% if case.status == value %}selected{% endif %}>
+            {{ label }}
+        </option>
+    {% endfor %}
+</select>
+
                         </p>
 
                         <button type="submit">Update Status</button>

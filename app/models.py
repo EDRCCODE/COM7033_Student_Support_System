@@ -84,7 +84,7 @@ class SupportCase(db.Model):
     status = db.Column(
         db.String(20),
         nullable=False,
-        default="open"
+        default="new"
     )
 
     created_at = db.Column(

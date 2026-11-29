@@ -94,13 +94,15 @@ class SupportCaseForm(FlaskForm):
 
 
 
+
 class CaseStatusForm(FlaskForm):
     status = SelectField(
         "Update Case Status",
         choices=[
-            ("open", "Open"),
+            ("new", "New"),
             ("in_progress", "In Progress"),
-            ("resolved", "Resolved")
+            ("awaiting_student", "Awaiting Student"),
+            ("closed", "Closed")
         ],
         validators=[DataRequired()]
     )
