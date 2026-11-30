@@ -153,4 +153,4 @@ Authentication, authorisation and input validation will be applied on the server
 
 ## Implemented-control review — 29 November 2026
 
-The earlier tables describe planned controls. See security_evaluation.md for tested implementation and remaining risks. Rate limiting, production HTTPS and at-rest encryption remain unimplemented. See assessment_status.md for requirement traceability and evidence/33_automated_test_results.txt for actual test output.
+The earlier tables describe planned controls. See security_evaluation.md for tested implementation and remaining risks. Rate limiting, production HTTPS and at-rest encryption remain unimplemented. See assessment_status.md for requirement traceability and evidence/43_note_deletion_regression_tests.txt for the expanded actual test output (file 33 retains earlier results).

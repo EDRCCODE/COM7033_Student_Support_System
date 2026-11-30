@@ -11,12 +11,10 @@ Use fictional accounts only. Start with the setup steps in README. These are ins
 7. Run `python -m pytest tests -q`. Explain: each test creates its own temporary database. Existing student records are not used. Show real saved output and describe the unimplemented security controls honestly.
 8. Explain archive: Closed cases unchanged for 365 days are eligible; the administrator can remove them from the staff queue while preserving historical records. Do not change real timestamps to manufacture an eligible case for evidence.
 
-## Genuine screenshots still to capture
+## Restricted deletion demonstration
 
-Save screenshots under `docs/evidence`: `34_confidential_staff_note.png`, `35_student_notes_hidden.png`, `36_admin_accounts.png`, `37_admin_audit_log.png`, `38_disabled_account_denied.png`. Include only fictional data. Do not create images styled as screenshots from prose or report test results as screenshots. These filenames are planned, not existing evidence.
+On an open assigned case create a new disposable fictional note, open its correction link, inspect the warning, type DELETE and submit within 15 minutes. Show that the earlier notes/case remain and the administrator audit contains note_deleted:<id>. Do not use an existing evidence note. Closed/archived cases, old notes, other authors and unassigned staff are denied; negative paths are covered by automated tests. The 15-minute policy is a prototype decision.
 
-## AI-use statement draft — adapt truthfully
+## Actual evidence and declaration
 
-I used ChatGPT/Codex to inspect my existing Flask project and assist with implementing confidential staff notes, administrator functions, audit logging, archiving, automated tests and technical documentation. The assistance extended commit 9d1c5d9. I reviewed [describe what you actually reviewed], ran/demonstrated [describe what you actually ran], and can explain [describe your understanding]. I have disclosed remaining limitations and followed my module's AI-use requirements.
-
-Do not retain bracketed claims without completing them. Do not invent an AI percentage or promise AI-detector outcomes. Retain the conversation and Git changes as genuine evidence of assistance.
+Screenshots 34–42 document original local tests/browser checks. Screenshots 44–47 document styling, deletion confirmation/result and audit. File 43 is actual expanded pytest output. Conversation images 49–50 document AI assistance; the numbering gap is intentional after renaming files to match their content. See ai_use_statement.md for the final disclosure, rather than copying a draft statement from this guide. Do not reconstruct images or claim tests not run.

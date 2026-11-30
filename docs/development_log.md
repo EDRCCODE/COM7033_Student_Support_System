@@ -347,3 +347,8 @@ Read the supplied official brief/scenario. Identified explicit merit CRUD deleti
 ## AI evidence review — 30 November 2026
 
 Inspected the two saved conversation screenshots. Renamed the implementation summary from 48 to 49 and the testing summary from 49 to 50 to match their actual contents. Updated the AI statement to reference those two existing excerpts only; no original-request screenshot is claimed. Screenshot filenames identify the 29 November conversation; capture dates may differ. Images were not edited. No push or merge performed.
+
+
+## Final documentation review — 30 November 2026
+
+Reviewed README, handover, assessment checklist, security evaluation, demo guide, database design, backup/retention notes and test plan. Removed obsolete temporary-bundle setup from current setup guidance, distinguished historical 46-test output from the expanded 55-test run, replaced draft/planned evidence references with actual files 34–47 and 49–50, and corrected claims that no deletion route existed. Recorded the student's ZIP integrity check and extracted-source run (55 passed, 58 warnings, 13.51 seconds) observed in the supplied screenshot. No new tests were run for these documentation-only corrections. The existing virtual environment was reused for the extracted-source test; a fresh dependency installation is not claimed. Source/application/database unchanged by this review. These edits require a new commit and rebuilt ZIP. No push or merge performed.

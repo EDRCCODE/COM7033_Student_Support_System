@@ -19,9 +19,11 @@ Use pytest and Flask's test client against new temporary SQLite databases popula
 
 ## Evidence
 
-Original suite output: evidence/33_automated_test_results.txt (46 passed on isolated completion checkout). Student-local rerun: screenshot 34 (46 passed, 51 deprecation warnings in 11.33 seconds). Current expanded suite output: evidence/43_note_deletion_regression_tests.txt. Do not assume a result from a planned test; read its actual output.
+Original suite output: evidence/33_automated_test_results.txt (46 passed on isolated completion checkout). Student-local rerun: screenshot 34 (46 passed, 51 deprecation warnings in 11.33 seconds). Current expanded suite output: evidence/43_note_deletion_regression_tests.txt. File 43 records 55 passed, 0 failed, 58 warnings in 13.44 seconds. The student also verified ZIP integrity and ran the extracted 91a5884 source: 55 passed, 58 warnings in 13.51 seconds, as observed in the supplied screenshot. The existing virtual environment was reused, so fresh dependency installation has not been tested.
 
 Manual browser evidence is saved as screenshots 35–42: administrator dashboard, saved Case 2 note, student case page without note, forbidden direct note access, note audit record, account disabling, login rejection and successful login after reactivation. The student's supplied images substantiate these observations. They are manual checks, not a browser automation suite.
+
+Screenshots 44–47 additionally show styled administration, recent-note deletion confirmation/result, and note_deleted:2 for Actor 3/Case 2.
 
 ## Limits
 

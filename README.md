@@ -1,21 +1,10 @@
 # COM7033 Student Support System
 
-Leeds Trinity University secure software development prototype. Continues commit `9d1c5d9`; Flask, SQLAlchemy and SQLite are retained.
+Leeds Trinity University secure software development assessment prototype, built with Python, Flask, SQLAlchemy and SQLite. Students submit and track support requests, assigned staff manage cases and confidential notes, and administrators manage account access and audit records. The application continues the original project from commit `9d1c5d9`.
 
-## Start safely
+## Fresh setup from the submitted ZIP or repository
 
-Use fictional records only. The original checkout and its database were not changed by this completion work. Changes are on branch `assessment/completion` in `/tmp/com7033-completion` because the original `.git` directory is read-only to the agent. Do not rely on `/tmp` as permanent storage: import the supplied Git bundle into your original checkout using the handover below.
-
-On your Mac, after reviewing the changes, from the original project folder:
-
-```sh
-git fetch /tmp/com7033-completion.bundle assessment/completion:assessment/completion
-git switch assessment/completion
-```
-
-These commands create/switch the local feature branch; they do not merge or push main. Check `git status` first and preserve any new work. The bundle contains the feature branch and its existing history, without local databases or environment files.
-
-Use the existing environment, or create a new one:
+Extract the ZIP or clone the repository, then open the project folder in a terminal. The submitted source excludes passwords, .env, database files, private backups and the virtual environment. Fresh setup therefore starts with an empty database and requires you to create fictional demonstration accounts. Do not copy real student records into the prototype.
 
 ```sh
 python3 -m venv .venv
@@ -23,38 +12,56 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-Create your local `.env` with a randomly generated `SECRET_KEY`. Generate a key with `python -c 'import secrets; print(secrets.token_hex(32))'`, then put it in `.env` as `SECRET_KEY=<generated value>`. Do not share or commit it. No real key is supplied in this repository.
+The recorded test environment uses Python 3.15. A clean dependency installation on another operating system or Python version has not been verified.
 
-**Before initialising an existing database**, stop the application and make a private backup using the procedure in `docs/backup_recovery.md`. Then:
+Create a local `.env` containing `SECRET_KEY=<a new randomly generated key>`. Generate the value using `python -c 'import secrets; print(secrets.token_hex(32))'`. Keep the key private and do not commit the file. Then:
 
 ```sh
 python -m flask --app run init-db
-python -m flask --app run create-admin your-admin@example.com
+python -m flask --app run create-admin admin@example.com
 python run.py
 ```
 
-The administrator command asks for a new password privately (12–128 characters). It creates a new account; it does not promote an existing one. `init-db` adds missing tables, without replacing existing tables or rows. It is not a general schema migration tool. This release adds only new tables. Default database location stays `instance/student_support.db`.
+The administrator command asks privately for a password of 12–128 characters and its confirmation. Use a new fictional email if that account already exists. No administrator password is supplied in the submission.
 
-## Use the application
+Open http://127.0.0.1:5000/ or http://127.0.0.1:5000/login while the server is running. This address is local to your computer, not a publicly hosted website. Leave the server terminal running; use another terminal for commands. Stop the server with Control+C. Restart after Python source changes; debug mode is disabled.
 
-- Student: register, log in, submit any of six support categories, view own cases, log out.
-- Staff: an administrator promotes a new fictional account with no existing cases to staff. Staff log in, claim unassigned cases, change status and open confidential notes.
-- Administrator: manage roles and active/disabled status, review the latest 100 audit entries, archive eligible closed cases. Administrators do not get confidential case descriptions or notes.
-- Disable an account to revoke its current login. Role changes for accounts with owned/assigned cases are refused to preserve existing relationships. Your own administrator account cannot be modified through the dashboard.
+## Updating an existing installation
 
-## Run repeatable tests
+Stop the application and make a private SQLite backup before running `init-db`; see docs/backup_recovery.md. The command creates missing tables and preserves existing rows. It is not a general migration tool and does not alter existing column definitions. The database location is `instance/student_support.db`. Never commit this file or backups. Do not recreate an existing administrator unnecessarily.
+
+## Demonstrate the workflows
+
+1. Register two fictional students using separate email addresses. Registration always assigns the student role. Each student can submit any of six support categories and view only their own cases, including ID, submission/update dates and status.
+2. Register a third fictional account without submitting cases. Log in as administrator and promote that account to Staff. Role changes are refused for accounts with owned or assigned cases to preserve relationships.
+3. Log in as staff, claim an unassigned case and update its status: New, In Progress, Awaiting Student or Closed. Staff view full details only for assigned cases; the unassigned queue exposes limited metadata.
+4. On an assigned case, add confidential notes. Students, other staff and administrators cannot access these notes. To demonstrate deletion, create a separate disposable note on an open case: its author may delete it within 15 minutes through a confirmation page requiring DELETE. The case, other notes and metadata-only audit records remain. Closed/archived cases and older notes are protected.
+5. Administrators can disable/reactivate accounts, review the latest 100 audit records and archive eligible closed cases. Their role alone does not grant access to case descriptions or notes. Administrators cannot change their own account through the dashboard. A disabled user's existing session is refused on its next protected request.
+6. Archiving requires Closed status and no case update for at least 365 days. It preserves records, removes the case from the staff work queue and blocks staff changes. Students can still view their own history. This is a prototype retention rule requiring institutional review, not a legal retention period.
+
+## Repeatable tests and evidence
 
 ```sh
 python -m pytest tests -q
 ```
 
-Each test creates a database in pytest's temporary directory. Tests use fictional users; they do not read or modify `instance/student_support.db`. Latest recorded run: **46 passed, 0 failed**, 51 WTForms deprecation warnings, 11.70 seconds. This is test-suite elapsed time, not a web response-time benchmark. See `docs/evidence/33_automated_test_results.txt`.
+Tests use fictional users and temporary SQLite databases, not the working database. Latest expanded saved output: **55 passed, 0 failed**, 58 WTForms deprecation warnings, 13.44 seconds (docs/evidence/43_note_deletion_regression_tests.txt). The student also tested source extracted from the ZIP of commit 91a5884: **55 passed**, 58 warnings in 13.51 seconds, using the existing virtual environment; that result was observed in the supplied terminal screenshot. It does not verify a fresh dependency installation. Suite duration is not an HTTP performance benchmark. Earlier 46-test results are historical evidence, not the current test count.
 
-## Submission and limitations
+Manual screenshots 34–47 show local tests and browser checks. Conversation screenshots 49–50 document AI assistance; the gap at 48 is intentional after correcting filenames. See docs/ai_use_statement.md for the declaration and reference. No screenshot or test result has been reconstructed.
 
-Read `docs/assessment_status.md`, `docs/security_evaluation.md` and `docs/demo_guide.md`. This is an assessed local prototype, not a deployment for real student information. No production HTTPS, database encryption, login rate limiting, email recovery or tamper-proof audit storage is provided. No official module brief was found in the repository: final submission format, word count, marking criteria and declaration requirements must be checked against the lecturer's brief. Deadline supplied by the student: **7 December 2026**. Nothing has been pushed or merged.
+## Documentation and submission
 
+- docs/requirements.md: business, functional, security and data requirements.
+- docs/project_plan.md: milestones, resources and project risks.
+- docs/architecture.md and docs/database_design.md: architecture, trust boundaries and schema decisions.
+- docs/stride_threat_model.md: threats and planned controls; read alongside the implemented-control review.
+- docs/test_plan.md and docs/evidence: test method, actual results and manual evidence.
+- docs/security_evaluation.md and docs/backup_recovery.md: limitations, deployment considerations and recovery.
+- docs/development_log.md: chronological work and evidence, including historical pending items.
+- docs/demo_guide.md: demonstration steps; docs/assessment_status.md: current traceability and submission checklist.
 
-## Official brief alignment update
+The official brief requires a GitHub repository URL and a ZIP of the complete artefact via Moodle by **7 December 2026**. No separate report word count appears in the supplied brief/scenario. Confirm assessor access to the submitted GitHub version and inspect the final ZIP. A documentation revision after packaging requires a new ZIP; the earlier 91a5884 ZIP does not include later documentation edits. Publication/merge and Moodle submission remain separate actions requiring the student's approval/action.
 
-The official brief/scenario have now been reviewed: see docs/assessment_status.md, project_plan.md, architecture.md, test_plan.md and ai_use_statement.md. The student imported the branch, backed up and initialised the database, and saved manual evidence in commit ead529f; earlier import/setup instructions remain as historical handover guidance. Latest tests: docs/evidence/43_note_deletion_regression_tests.txt. Assigned staff may correct their own note entered in error within 15 minutes using an explicit DELETE confirmation; this physically deletes the note and retains an audit event. Closed/archived cases are protected. Do not delete existing evidence notes merely to demonstrate the feature; use a separate fictional note and retain before/after evidence. Restart the development server to load changed Python code.
+## Security limits
+
+This is a local prototype, not a service for real student data. Passwords are hashed, but case/notes/database backups are not encrypted at rest. Production HTTPS, login rate limiting, MFA, recovery, tamper-proof audit storage, explicit SQLite foreign-key enforcement and physical database separation are not implemented. Student profile fields remain proposed design only. No independent penetration test, vulnerability scan, automated real-browser end-to-end suite, load test or formal accessibility audit was performed. See security_evaluation.md for residual risks and trade-offs.

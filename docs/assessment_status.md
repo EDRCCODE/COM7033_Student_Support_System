@@ -1,8 +1,8 @@
-# Assessment requirements and implementation status — 29 November 2026
+# Assessment requirements and implementation status — 30 November 2026
 
 ## Scope of this review
 
-Sources inspected: requirements.md, complete development_log.md, database_design.md, stride_threat_model.md, models, forms, application routes, all existing templates, stylesheet, run.py, ignore rules and Git history. Starting commit is `9d1c5d9` (student's commit 16). The repository contains a project specification, not the official COM7033 assessment brief. The following are mandatory **within that specification**; this document cannot confirm the full university rubric.
+Sources inspected: requirements.md, complete development_log.md, database_design.md, stride_threat_model.md, models, forms, application routes, all existing templates, stylesheet, run.py, ignore rules and Git history. Starting commit is `9d1c5d9` (student's commit 16). The official COM7033 Assessment 1 Brief 2026–27 and Scenario were subsequently supplied and read. The table maps the project specification; the rubric review below records additional criteria and remaining gaps.
 
 | Requirement | At starting commit | Current result and evidence |
 |---|---|---|
@@ -17,7 +17,7 @@ Sources inspected: requirements.md, complete development_log.md, database_design
 | FR09 confidential notes | Missing | Separate note table, author/date, assigned staff only; student, other staff and admin denied; escaping and validation tested |
 | FR10 administrator | Missing | Role assignment, disabling and audit view added; live session revocation tested; self-lockout/relationship checks tested |
 | FR11 audit | Missing | Case creation, assignment, status, notes, permissions, bootstrap and archive events saved with changes; rollback tested |
-| FR12 retention | Missing | Admin archives closed cases unchanged for 365 days; original records retained. No destructive deletion. Policy is a prototype choice requiring institutional review |
+| FR12 retention | Missing | Admin archives closed cases unchanged for 365 days; original records retained. No case deletion. Recent-note physical deletion is separately restricted and audited. Policy is a prototype choice requiring institutional review |
 
 ## Security traceability
 
@@ -36,21 +36,21 @@ Sources inspected: requirements.md, complete development_log.md, database_design
 
 ## Non-functional and data gaps
 
-Student profile fields (student number, full name and course) remain proposed design only; no profile collection UI/table was added because the prioritised functional requirements do not demand it. Usability needs a manual browser walkthrough. No response-time benchmark, load test, accessibility audit or external security scanner run was performed. Backup/restore is tested using fictional SQLite data. Authentication successes/failures and read access are not persisted as audit events. Older actions cannot be retrospectively reconstructed.
+Student profile fields (student number, full name and course) remain proposed design only; no profile collection UI/table was added because the prioritised functional requirements do not demand it. Manual browser checks are evidenced in screenshots 35–47; no comprehensive usability study was performed. No response-time benchmark, load test, accessibility audit or external security scanner run was performed. Backup/restore is tested using fictional SQLite data. Authentication successes/failures and read access are not persisted as audit events. Older actions cannot be retrospectively reconstructed.
 
-## Final submission checklist
+## Final submission checklist — updated 30 November 2026
 
-- [x] Preserve existing application, records and baseline history; feature branch created in isolated checkout.
-- [x] Automated functional/security suite, actual output saved: 46 passed, 0 failed.
-- [x] Setup, security evaluation, backup procedure, retention rule and demo guide documented.
-- [ ] Import reviewed branch from bundle into original checkout (original Git metadata is write-protected to the agent).
-- [ ] Back up original database, then run additive init-db and create a fictional administrator locally.
-- [ ] Capture genuine FR09/FR10/archive screenshots in docs/evidence. Capture attempt timed out; no new screenshot is claimed.
-- [ ] Confirm official marking rubric, report length, required diagrams, file formats, AI declaration and submission instructions.
-- [ ] Review and personalise the final academic report; these technical documents are not a completed rubric-specific report.
-- [ ] Review changes and explicitly approve any GitHub push/merge. Neither has been performed.
-- [ ] Submit through the university's required system before 7 December 2026.
-
+- [x] Existing application retained; work on a separate branch.
+- [x] Student imported branch, backed up/initialised the database and created an administrator.
+- [x] Expanded suite: 55 passed, 0 failed (58 deprecation warnings); saved actual output in evidence file 43.
+- [x] Browser checks and deletion demonstration saved in screenshots 34–47. Archive is tested with temporary records; no live archive screenshot is claimed.
+- [x] Official brief/scenario reviewed; planning, design, test, security evaluation and setup documents provided.
+- [x] Final AI declaration saved with two actual conversation excerpts (49–50); no file 48 is required.
+- [x] Initial ZIP integrity and extracted-source tests passed using existing dependencies.
+- [ ] Commit final documentation corrections and regenerate the matching submission ZIP.
+- [ ] Complete student review/understanding of the final code and documentation.
+- [ ] Obtain approval, publish the final GitHub version and verify assessor access.
+- [ ] Submit matching repository URL and ZIP via Moodle and retain receipt before 7 December 2026.
 
 ## Official brief/scenario review — 29 November 2026
 
@@ -58,4 +58,4 @@ The official COM7033 Assessment 1 Brief 2026–27 (5 pages) and Assessment 1 Sce
 
 Merit explicitly calls for secure create/update/delete operations. Archiving alone was not sufficient evidence of deletion. Restricted recent-note deletion has therefore been implemented with confirmation and security tests. Distinction also calls for a customised/polished interface, justified storage/controls, detailed commits, commenting and multiple tests. The new admin/notes pages now reuse the existing stylesheet; no professional design audit is claimed. Most current tests are integration tests, so comprehensive unit and automated browser end-to-end coverage remains a gap against higher bands. Physical database separation/encryption, mentioned in the scenario notes, remain unimplemented; the architecture document makes this explicit.
 
-New supporting documents: project_plan.md, architecture.md, test_plan.md and ai_use_statement.md. The original checklist above is historical: branch import, additive DB setup and browser evidence were subsequently completed by the student (commit ead529f). GitHub push/merge, a dated AI-conversation appendix, final student review and Moodle submission remain outstanding. Assessment bands are not guaranteed by a test count or checklist.
+New supporting documents: project_plan.md, architecture.md, test_plan.md and ai_use_statement.md. Branch import, additive DB setup and initial browser evidence were completed by the student (commit ead529f); further manual evidence is included in 51030c7 and the AI declaration/excerpts in 91a5884. GitHub push/merge, final student review and Moodle submission remain outstanding. Assessment bands are not guaranteed by a test count or checklist.

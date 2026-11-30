@@ -1,4 +1,4 @@
-# Security evaluation — 29 November 2026
+# Security evaluation — updated 30 November 2026
 
 ## Implemented controls
 
@@ -7,6 +7,8 @@ Passwords remain hashed using Werkzeug. Registration always assigns student, ign
 Flask-WTF CSRF protection now applies globally to POST forms. Cookies are HTTP-only and SameSite=Lax. Authentication reloads active account status from the database for each request, preventing disabled users continuing with existing sessions. Request bodies are limited to 64 KiB. Responses use no-store caching, nosniff, same-origin referrer policy and a CSP restricting resources/forms to the same origin and preventing framing.
 
 Case changes and audit records share one database transaction. Notes are excluded from audit messages. Database errors roll back and return a generic 503 response. Staff assignment still uses the original conditional update; a real two-thread automated test confirms one winner and one rejection on the test SQLite database.
+
+Recent-note deletion requires assigned staff role, note authorship, an open/non-archived case, age no greater than 15 minutes, CSRF and explicit DELETE confirmation. The deletion and metadata-only audit event share a transaction. This prototype correction window is a usability/integrity trade-off requiring institutional approval before deployment; it is not an official retention policy.
 
 ## STRIDE review
 
@@ -21,9 +23,9 @@ Case changes and audit records share one database transaction. Notes are exclude
 
 ## Evidence and scope
 
-46 automated tests passed, 0 failed in 11.70 seconds on existing Python 3.15 virtual environment. 51 WTForms deprecation warnings about tuple choices remain; functionality passes today. Direct dependencies are pinned to the locally installed versions, not independently scanned or certified as current. Test output is saved unchanged in `docs/evidence/33_automated_test_results.txt`. Earlier run: 27 passed/1 failed because notes returned 200 on missing CSRF rather than rejecting at the request layer; global CSRF protection corrected that and subsequent runs passed. An initial collection attempt imported the wrong checkout and ran no tests.
+The expanded suite passed 55 tests, 0 failed, with 58 WTForms tuple-choice deprecation warnings in 13.44 seconds; saved output: docs/evidence/43_note_deletion_regression_tests.txt. Source extracted from the 91a5884 ZIP also passed 55 tests in 13.51 seconds using existing dependencies, as observed in the student screenshot. Earlier output in file 33 records the historical 46-test run (11.70 seconds, 51 warnings). Direct dependencies are pinned to the locally installed versions, not independently scanned or certified as current. The original output files are retained unchanged. Earlier run: 27 passed/1 failed because notes returned 200 on missing CSRF rather than rejecting at the request layer; global CSRF protection corrected that and subsequent runs passed. An initial collection attempt imported the wrong checkout and ran no tests.
 
-This is not a penetration test or a declaration of production security. Browser/server smoke testing was blocked by local listening-socket permissions and screenshot capture timed out. Existing screenshots 01–32 are inherited evidence, not proof of these new features.
+This is not a penetration test or a declaration of production security. The agent initially could not run a local listening server or capture browser evidence. The student subsequently performed the browser walkthrough: screenshots 34–47 show actual tests, note privacy, administrative controls, note deletion and audit records. This is manual evidence, not automated browser end-to-end coverage. Existing screenshots 01–32 document earlier stages.
 
 ## Deployment requirements
 

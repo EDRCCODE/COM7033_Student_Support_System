@@ -1,25 +1,21 @@
-# Completion handover — 29 November 2026
+# Submission handover — updated 30 November 2026
 
-- Original baseline: `9d1c5d9` (student's commit 16).
-- Review checkout: `/tmp/com7033-completion`, branch `assessment/completion`.
-- Feature/test checkpoint committed as `43401e8`.
-- Documentation is committed separately after this checkpoint. Use `git log -2 --oneline` to see the exact final documentation commit.
-- All 46 functional/security tests passed; 0 failed; 51 dependency deprecation warnings. Actual pytest output is in `docs/evidence/33_automated_test_results.txt`.
-- Staged feature files were checked for environment/database filenames and recognised private-key/token patterns, with none found. No real credentials were added. This is a targeted review, not a certification that all possible secrets can be detected.
-- Original project source, `.env` and live SQLite database remain untouched. No live schema change or bootstrap account was performed.
-- No changes were pushed or merged into main. Approval is still required for either action.
+## Completed and verified
 
-The environment permits editing project source but blocks writing the original `.git` directory. A Git bundle is supplied at `/tmp/com7033-completion.bundle`. It contains the commits after the baseline, requiring baseline 9d1c5d9 already present in your original repository. Import it locally from your own terminal (these commands do not push or merge):
+- Existing Flask application extended from 9d1c5d9; no replacement project.
+- Student imported the completion branch into the original checkout, backed up the database with a successful integrity check, added missing tables and created a fictional administrator.
+- Original accounts/cases preserved; one newly created disposable note was deliberately deleted during the manual deletion test. The earlier evidence note remained.
+- Feature checkpoints: 43401e8, 3f6ac8d, ead529f, 51030c7 and 91a5884. Consult git log for subsequent documentation/publication commits.
+- Expanded automated suite: 55 passed, 0 failed, 58 dependency warnings. Actual saved output is evidence/43_note_deletion_regression_tests.txt.
+- Manual screenshots 34–47 confirm local checks, note privacy, administration, deletion confirmation/result and audit entry. AI conversation screenshots 49–50 are referenced by the final declaration.
+- ZIP from 91a5884 passed its compressed-data integrity check, and its extracted source passed 55 tests using the existing environment (13.51 seconds), as observed in the student's supplied screenshot. This is not a fresh environment installation test.
 
-```sh
-cd /Users/edric/Documents/COM7033_Student_Support_System
-git status
-git fetch /tmp/com7033-completion.bundle assessment/completion:assessment/completion
-git switch assessment/completion
-```
+## Final actions
 
-If the working tree has new work, preserve it before switching. Import the bundle promptly or download it to a permanent location, because `/tmp` is temporary. The review checkout can also be opened directly in VS Code to inspect the code before importing. The bundle contains code/docs/tests, not an environment, credentials or database.
+1. Review these documentation corrections, commit them on assessment/completion and regenerate the source ZIP from that commit. Do not submit the older ZIP as if it includes later changes.
+2. Inspect the final ZIP for source, requirements, documentation, tests and evidence. Exclude .env, databases, private backups, virtual environments and Git metadata. Preserve the original database separately.
+3. Review code and documentation so the student can explain the design and limitations. No assertion is made that the student's personal review is complete.
+4. Obtain explicit approval before merging/pushing; verify the submitted repository version and assessor access afterwards.
+5. Submit the repository URL and matching ZIP via Moodle, open/check the uploaded files and retain the submission receipt before 7 December 2026.
 
-After importing, follow README: back up the existing database privately, run init-db to add missing tables, create a fictional administrator through the hidden password prompt, and perform the demonstration. The original database is intentionally not copied into the review checkout.
-
-Remaining assessment work: genuine screenshots/manual browser walkthrough, official rubric and report-format check, review/personalise final written submission and AI disclosure, then student submission. Production deployment gaps are documented in security_evaluation.md; the prototype is not approved for real student data.
+The original temporary bundle/import commands were a development workaround and are not required by an assessor. Use README for self-contained fresh setup. Follow security_evaluation.md; no production suitability or assessment grade is guaranteed.
