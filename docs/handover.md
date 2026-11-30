@@ -19,3 +19,10 @@
 5. Submit the repository URL and matching ZIP via Moodle, open/check the uploaded files and retain the submission receipt before 7 December 2026.
 
 The original temporary bundle/import commands were a development workaround and are not required by an assessor. Use README for self-contained fresh setup. Follow security_evaluation.md; no production suitability or assessment grade is guaranteed.
+
+
+## Later login-security extension
+
+The 30 November login-throttling extension supersedes the previously packaged source. Read README's new setup/security section. Back up before adding login_throttles with init-db; manually verify the generic warning/block; review latest automated output (file 51); commit and build a new ZIP. Prior packaging tests do not establish that the newer ZIP has been verified.
+
+Manual login-throttling check: the student supplied a warning screenshot (evidence/48_login_attempts_temporarily_blocked.png) and reported that the correct password was also rejected during the active restriction. A fresh backup passed integrity_check before additive table setup. Manual expiry/recovery has not yet been observed; automated expiry/persistence checks passed in the 67-test run.

@@ -3,7 +3,7 @@ import os
 from pathlib import Path
 
 from dotenv import load_dotenv
-from flask import Flask, render_template, flash, redirect, url_for,abort
+from flask import Flask, render_template, flash, redirect, url_for,abort, make_response
 from sqlalchemy.exc import IntegrityError
 from flask_login import LoginManager, login_user, login_required, logout_user, current_user
 
@@ -92,6 +92,10 @@ def create_app(test_config=None):
 
 
 
+    from werkzeug.security import generate_password_hash, check_password_hash
+    # Equal-cost password work for unknown/disabled users reduces timing differences.
+    dummy_login_hash = generate_password_hash("non-account-dummy-password")
+
     @app.route("/login", methods=["GET", "POST"])
     def login():
         from .forms import LoginForm
@@ -101,16 +105,31 @@ def create_app(test_config=None):
         if form.validate_on_submit():
             email = form.email.data.strip().lower()
 
-            user = db.session.query(User).filter_by(
-                email=email
-            ).first()
+            from .login_security import now_utc, retry_after, record_failure, clear_pair
 
-            if (
-                user is not None
-                and user.is_active
-                and user.role in ("student", "staff", "admin")
-                and user.check_password(form.password.data)
-            ):
+            def restricted(wait):
+                flash("Too many login attempts. Please try again later.")
+                response = make_response(render_template("login.html", form=form), 429)
+                response.headers["Retry-After"] = str(wait)
+                return response
+
+            now = now_utc()
+            wait = retry_after(email, now)
+            if wait:
+                return restricted(wait)
+
+            user = db.session.query(User).filter_by(email=email).first()
+            eligible = user is not None and user.is_active and user.role in ("student", "staff", "admin")
+            password_ok = check_password_hash(
+                user.password_hash if eligible else dummy_login_hash, form.password.data)
+
+            if eligible and password_ok:
+                # Recheck after password work in case another request imposed a block.
+                db.session.expire_all()
+                wait = retry_after(email, now_utc())
+                if wait:
+                    return restricted(wait)
+                clear_pair(email)
                 login_user(user)
 
                 if user.role == "admin":
@@ -121,6 +140,9 @@ def create_app(test_config=None):
 
                 return redirect(url_for("student_dashboard"))
 
+            wait = record_failure(email, now_utc())
+            if wait:
+                return restricted(wait)
             flash("Invalid email or password.")
 
         return render_template("login.html", form=form)

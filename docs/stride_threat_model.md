@@ -153,4 +153,4 @@ Authentication, authorisation and input validation will be applied on the server
 
 ## Implemented-control review — 29 November 2026
 
-The earlier tables describe planned controls. See security_evaluation.md for tested implementation and remaining risks. Rate limiting, production HTTPS and at-rest encryption remain unimplemented. See assessment_status.md for requirement traceability and evidence/43_note_deletion_regression_tests.txt for the expanded actual test output (file 33 retains earlier results).
+The earlier tables describe planned controls. See security_evaluation.md for tested implementation and remaining risks. Persisted login throttling was subsequently implemented on 30 November (see evidence/51_login_throttling_tests.txt and security_evaluation.md). Production HTTPS, general endpoint rate limits and at-rest encryption remain unimplemented. See assessment_status.md for requirement traceability and evidence/43_note_deletion_regression_tests.txt for the expanded actual test output (file 33 retains earlier results).

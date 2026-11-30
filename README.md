@@ -45,9 +45,9 @@ Stop the application and make a private SQLite backup before running `init-db`; 
 python -m pytest tests -q
 ```
 
-Tests use fictional users and temporary SQLite databases, not the working database. Latest expanded saved output: **55 passed, 0 failed**, 58 WTForms deprecation warnings, 13.44 seconds (docs/evidence/43_note_deletion_regression_tests.txt). The student also tested source extracted from the ZIP of commit 91a5884: **55 passed**, 58 warnings in 13.51 seconds, using the existing virtual environment; that result was observed in the supplied terminal screenshot. It does not verify a fresh dependency installation. Suite duration is not an HTTP performance benchmark. Earlier 46-test results are historical evidence, not the current test count.
+Tests use fictional users and temporary SQLite databases, not the working database. Historical expanded output: **55 passed, 0 failed**, 58 WTForms deprecation warnings, 13.44 seconds (docs/evidence/43_note_deletion_regression_tests.txt). The login-throttling extension has a newer full-suite result in docs/evidence/51_login_throttling_tests.txt; this supersedes earlier test counts. The student also tested source extracted from the ZIP of commit 91a5884: **55 passed**, 58 warnings in 13.51 seconds, using the existing virtual environment; that result was observed in the supplied terminal screenshot. It does not verify a fresh dependency installation. Suite duration is not an HTTP performance benchmark. Earlier 46-test results are historical evidence, not the current test count.
 
-Manual screenshots 34–47 show local tests and browser checks. Conversation screenshots 49–50 document AI assistance; the gap at 48 is intentional after correcting filenames. See docs/ai_use_statement.md for the declaration and reference. No screenshot or test result has been reconstructed.
+Manual screenshots 34–47 show local tests and browser checks. Conversation screenshots 49–50 document AI assistance; file 48 separately records the login-throttling warning. See docs/ai_use_statement.md for the declaration and reference. No screenshot or test result has been reconstructed.
 
 ## Documentation and submission
 
@@ -64,4 +64,15 @@ The official brief requires a GitHub repository URL and a ZIP of the complete ar
 
 ## Security limits
 
-This is a local prototype, not a service for real student data. Passwords are hashed, but case/notes/database backups are not encrypted at rest. Production HTTPS, login rate limiting, MFA, recovery, tamper-proof audit storage, explicit SQLite foreign-key enforcement and physical database separation are not implemented. Student profile fields remain proposed design only. No independent penetration test, vulnerability scan, automated real-browser end-to-end suite, load test or formal accessibility audit was performed. See security_evaluation.md for residual risks and trade-offs.
+This is a local prototype, not a service for real student data. Passwords are hashed, but case/notes/database backups are not encrypted at rest. Production HTTPS, MFA, recovery, tamper-proof audit storage, explicit SQLite foreign-key enforcement and physical database separation are not implemented. Student profile fields remain proposed design only. No independent penetration test, vulnerability scan, automated real-browser end-to-end suite, load test or formal accessibility audit was performed. See security_evaluation.md for residual risks and trade-offs.
+
+
+## Automatic protection against repeated wrong passwords
+
+The login extension adds a new login_throttles table. **Stop the server, back up an existing database and run `python -m flask --app run init-db` before restarting.** Existing tables/records are not replaced. Development tests did not initialise the live database.
+
+Five failed logins for the same normalised email and connection address within 15 minutes block that pair for 15 minutes. Thirty failures from one connection across emails block login attempts from that connection. The fifth/thirtieth failure returns HTTP 429 with a generic warning and a Retry-After header; even a correct password cannot bypass an active restriction. Blocked requests do not extend the period. Successful login resets the pair's failure counter, but not the shared connection failure budget. Unknown and disabled accounts follow the same policy.
+
+Counters are persisted in SQLite and updated atomically, so new browser cookies and restarting Flask do not clear a block. Email/IP combinations are stored as keyed HMAC digests, not plaintext identifiers. Passwords are never stored in counters/audit entries. Expired records are removed opportunistically on subsequent failed logins, not by a guaranteed deletion schedule. Changing SECRET_KEY resets effective bucket identities and is not a normal unblock process.
+
+This is **source-based throttling, not a global account lock**: the same account can still authenticate from another unblocked connection. This reduces attacker-induced account lockout. Shared campus/NAT addresses may affect multiple legitimate users; distributed attackers remain a risk. Flask uses REMOTE_ADDR and does not trust X-Forwarded-For by default. A production proxy needs an explicitly trusted configuration; otherwise its shared address can throttle everyone. The counters require SQLite; production scaling needs a reviewed shared limiter and monitoring. Full request-rate limiting, MFA, HTTPS and encrypted case storage remain deployment improvements. The ZIP from da7c57b predates this feature and must be rebuilt after commit/verification.

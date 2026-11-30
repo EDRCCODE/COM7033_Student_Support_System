@@ -17,4 +17,4 @@ On an open assigned case create a new disposable fictional note, open its correc
 
 ## Actual evidence and declaration
 
-Screenshots 34–42 document original local tests/browser checks. Screenshots 44–47 document styling, deletion confirmation/result and audit. File 43 is actual expanded pytest output. Conversation images 49–50 document AI assistance; the numbering gap is intentional after renaming files to match their content. See ai_use_statement.md for the final disclosure, rather than copying a draft statement from this guide. Do not reconstruct images or claim tests not run.
+Screenshots 34–42 document original local tests/browser checks. Screenshots 44–47 document styling, deletion confirmation/result and audit. File 43 is actual expanded pytest output. Conversation images 49–50 document AI assistance; file 48 separately shows the login-throttling warning. See ai_use_statement.md for the final disclosure, rather than copying a draft statement from this guide. Do not reconstruct images or claim tests not run.

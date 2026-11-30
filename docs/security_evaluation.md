@@ -14,11 +14,11 @@ Recent-note deletion requires assigned staff role, note authorship, an open/non-
 
 | Threat | Tested mitigation | Residual risk |
 |---|---|---|
-| Spoofing | Hashed passwords, bad-password rejection, disabled sessions | No rate limiting, MFA, verification or recovery |
+| Spoofing | Hashed passwords, bad-password rejection, disabled sessions, persisted login throttling | Distributed guessing, shared-source blocking, no MFA, verification or recovery |
 | Tampering | CSRF, role/ownership checks, validated fields | Trusted database operators can edit records |
 | Repudiation | Actor, target, action and timestamps, atomic writes | No external append-only audit sink; authentication/read events not audited |
 | Information disclosure | Student/staff separation, private notes, escaped output, no-store | SQLite case content/backups are plaintext; stolen files expose content |
-| Denial of service | 64 KiB limit tested | No request rate limits or load testing; SQLite write contention remains |
+| Denial of service | 64 KiB limit tested | No general endpoint rate limits or load testing; SQLite write contention remains |
 | Privilege escalation | Registration forced to student; admin-only changes; self-change refused | Admin session theft remains serious; concurrent permission edits are not explicitly versioned |
 
 ## Evidence and scope
@@ -29,4 +29,11 @@ This is not a penetration test or a declaration of production security. The agen
 
 ## Deployment requirements
 
-Before real data: use a managed HTTPS server/proxy; set SESSION_COOKIE_SECURE=True; keep the secret outside Git; restrict filesystem access and use encrypted storage/backups; agree actual retention/deletion rules; add shared rate limits and security monitoring; perform dependency review, accessibility testing and load testing. Do not use Flask's development server publicly. Do not claim UK GDPR compliance from this prototype alone.
+Before real data: use a managed HTTPS server/proxy; set SESSION_COOKIE_SECURE=True; keep the secret outside Git; restrict filesystem access and use encrypted storage/backups; agree actual retention/deletion rules; review proxy-aware shared rate limits and security monitoring; perform dependency review, accessibility testing and load testing. Do not use Flask's development server publicly. Do not claim UK GDPR compliance from this prototype alone.
+
+
+## Login-throttling extension — 30 November 2026
+
+Five failures per email/source pair in a 15-minute window trigger a 15-minute block. Thirty per source across emails trigger a source block. A blocked login receives HTTP 429, Retry-After and a generic message without confirming account existence; correct credentials cannot bypass it. Active blocked requests do not extend the wait. SQLite stores short-lived counters as keyed digests, with atomic UPSERT increments; a metadata-only login_temporarily_restricted audit action records imposed restrictions. No submitted password, email or IP is copied into that event. Dummy password hashing is used for unknown/disabled accounts to reduce timing differences, without claiming constant response times.
+
+This restricts the offending connection rather than globally locking the victim account. It trades some shared-network usability for guessing resistance and does not stop a distributed attack. A trusted reverse-proxy configuration is necessary before deployment. HMAC pseudonymisation is not encryption of case content. Opportunistic cleanup is not a guaranteed timed retention job; secret rotation changes bucket identities. Two-tier throttling does not replace production-wide request limits. Read evidence/51_login_throttling_tests.txt for the exact executed full-suite result. New tests check thresholds, expiry, browser-cookie bypass, forwarded-header spoofing, independent sources, unknown/disabled accounts, password correctness, persistence and parallel counters. These are automated tests on disposable databases, not completed manual browser evidence.

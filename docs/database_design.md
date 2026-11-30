@@ -190,3 +190,8 @@ Foreign keys help maintain data integrity. However, foreign keys alone do not pr
 ## Implementation status — 29 November 2026
 
 The original diagram is the initial design, not a claim all proposed tables exist. Implemented tables are users, support_cases, staff_notes, audit_logs and case_archives. student_profiles remains unimplemented. support_cases also includes title. Staff notes use staff_user_id and note as designed. Audit logs add target_user_id for permission events. case_archives uses case_id as its primary/foreign key, archived_by and archived_at. Existing tables are unchanged; init-db adds the three missing tables. Foreign-key declarations describe relationships; SQLite foreign-key enforcement has not been enabled explicitly, so application checks remain important. The only physical deletion route removes a recent eligible leaf staff-note record and preserves user/case rows and audit history. No account or case deletion route is provided.
+
+
+## Login-throttle table — 30 November 2026
+
+login_throttles stores bucket (64-character HMAC primary key), failures, window_started (UTC) and nullable locked_until. It has no account foreign key: unknown accounts receive the same generic policy. Two buckets cover an email/source pair and the source alone. The existing users/cases/notes tables are unchanged. Run additive init-db after a private backup to add this table; no table creation occurs automatically on application start.

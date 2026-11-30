@@ -23,7 +23,7 @@ Sources inspected: requirements.md, complete development_log.md, database_design
 
 | Requirement | Result |
 |---|---|
-| SR01 valid login | Valid/invalid/disabled accounts tested |
+| SR01 valid login | Valid/invalid/disabled accounts and persisted login throttling tested |
 | SR02 password hashing | Werkzeug hashes retained and tested |
 | SR03 student ownership | Query ownership filter and isolation tests |
 | SR04 staff authorisation | Assigned staff only for case details, status and notes; queue shows limited metadata |
@@ -59,3 +59,8 @@ The official COM7033 Assessment 1 Brief 2026–27 (5 pages) and Assessment 1 Sce
 Merit explicitly calls for secure create/update/delete operations. Archiving alone was not sufficient evidence of deletion. Restricted recent-note deletion has therefore been implemented with confirmation and security tests. Distinction also calls for a customised/polished interface, justified storage/controls, detailed commits, commenting and multiple tests. The new admin/notes pages now reuse the existing stylesheet; no professional design audit is claimed. Most current tests are integration tests, so comprehensive unit and automated browser end-to-end coverage remains a gap against higher bands. Physical database separation/encryption, mentioned in the scenario notes, remain unimplemented; the architecture document makes this explicit.
 
 New supporting documents: project_plan.md, architecture.md, test_plan.md and ai_use_statement.md. Branch import, additive DB setup and initial browser evidence were completed by the student (commit ead529f); further manual evidence is included in 51030c7 and the AI declaration/excerpts in 91a5884. GitHub push/merge, final student review and Moodle submission remain outstanding. Assessment bands are not guaranteed by a test count or checklist.
+
+
+## Additional security feature — 30 November 2026
+
+User requested automatic protection against repeated wrong passwords. Implemented five-failure email/source and thirty-failure source limits with 15-minute windows/blocks, generic HTTP 429 and audit events. New table only; existing records unchanged by implementation. Latest full-suite result is evidence/51_login_throttling_tests.txt; earlier 55-test checks remain historical. Required next steps: private backup and additive init-db for the new table, restart server, manual warning/block evidence, commit and rebuild ZIP. No push/merge authorised by this feature request. Existing da7c57b ZIP does not include this extension.

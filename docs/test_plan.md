@@ -28,3 +28,10 @@ Screenshots 44–47 additionally show styled administration, recent-note deletio
 ## Limits
 
 Most automated tests are route/database integration tests; do not label every pytest test a unit test. No automated real-browser end-to-end suite, load testing, independent penetration test, dependency vulnerability scan or formal accessibility audit has been run. Test-suite duration is not HTTP response-time benchmarking. Legacy WTForms tuple-choice deprecation warnings remain. The note deletion policy is tested only with disposable records; existing application notes are not removed by development scripts.
+
+
+## Login-throttling extension
+
+Actual expanded regression output is in evidence/51_login_throttling_tests.txt. Tests use a controlled UTC clock; no 15-minute sleep is needed. Coverage includes exact fifth-failure block, correct-password denial during blocking, expiry, non-extension by blocked requests, successful reset, source-wide limit across emails, case normalisation, unknown/disabled accounts, CSRF failures, new browser, spoofed forwarding headers, independent sources, application recreation and parallel atomic counter updates. Existing cases and notes are not modified by these tests.
+
+Manual throttling evidence: screenshot 48 shows the generic restriction warning for the fictional test account. The student reported correct-password rejection during that restriction. Manual expiry/recovery remains unobserved; automated expiry tests cover that behaviour.

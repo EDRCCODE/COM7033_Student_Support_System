@@ -1,7 +1,7 @@
 # Generative AI Use Statement
 
 I used ChatGPT/Codex (OpenAI) to assist with code changes,
-automated tests and technical documentation in my existing
+login-throttling security controls, automated tests and technical documentation in my existing
 Flask project. AI-generated code and documentation are included.
 I ran tests locally and manually checked staff-note confidentiality,
 audit records, administrator account controls and restricted

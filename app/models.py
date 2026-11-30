@@ -139,3 +139,12 @@ class CaseArchive(db.Model):
     case_id = db.Column(db.Integer, db.ForeignKey("support_cases.id"), primary_key=True)
     archived_by = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
     archived_at = db.Column(db.DateTime, nullable=False, default=lambda: datetime.now(timezone.utc))
+
+
+class LoginThrottle(db.Model):
+    """Short-lived, pseudonymous counters; never store submitted passwords."""
+    __tablename__ = "login_throttles"
+    bucket = db.Column(db.String(64), primary_key=True)
+    failures = db.Column(db.Integer, nullable=False)
+    window_started = db.Column(db.DateTime, nullable=False)
+    locked_until = db.Column(db.DateTime, nullable=True)
